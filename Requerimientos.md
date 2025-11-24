@@ -1,8 +1,6 @@
 ## Requisitos funcionales 
-1. Inicio de Sesión: Los usuarios pueden iniciar sesión con su nombre de usuario y contraseña.
-
+1.Inicio de Sesión: Los usuarios pueden iniciar sesión con su nombre de usuario y contraseña.
 2.Validación de Credenciales: El sistema valida el nombre de usuario y la contraseña ingresados.
-
 3.Bloqueo de cuenta: Después de 7 intentos fallidos de inicio de sesión, la cuenta se bloquea temporalmente.                        
 
 Autenticación de Dos Factores: Opción en ajustes para habilitar la autenticación de dos factores.
