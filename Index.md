@@ -1,4 +1,4 @@
-# 1. Introducción
+# Introducción
 
 En Colombia, la facturación electrónica se ha convertido en un requisito obligatorio para un gran número de empresas, impulsado por la necesidad de modernizar los procesos tributarios, aumentar la transparencia y reducir la evasión fiscal. La Dirección de Impuestos y Aduanas Nacionales (DIAN) ha establecido un marco normativo estricto que define los formatos, plazos y condiciones técnicas para la emisión y validación de estos documentos.
 
@@ -8,7 +8,7 @@ En este contexto, presentamos un proyecto detallado que abarca desde el alcance 
 
 ---
 
-# 1.1 Alcance del Producto
+# Alcance del Producto
 
 **Cumplimiento normativo garantizado:**  
 Asegura que las facturas electrónicas y demás documentos cumplan con los estándares técnicos y legales exigidos por la DIAN (como el formato XML UBL 2.1).
@@ -35,14 +35,14 @@ El sistema actúa únicamente como intermediario; **no genera facturas**.
 
 ---
 
-# 1.2 Valor del Producto
+# Valor del Producto
 
 El sistema de facturación electrónica agiliza los procesos de venta, reduce errores manuales, garantiza cumplimiento tributario y minimiza costos operativos (papel, archivo físico, envíos).  
 Además, mejora la trazabilidad, evita sanciones y permite una gestión financiera eficiente mediante reportes automatizados.
 
 ---
 
-# 1.3 Público Objetivo
+# Público Objetivo
 
 **Pequeñas y medianas empresas (PyMEs):**  
 Que necesiten cumplir normativas y posean un ERP.
@@ -55,7 +55,7 @@ Requiere soluciones simples, automatizadas y económicas para cumplir normativam
 
 ---
 
-# 1.4 Uso Previsto
+# Uso Previsto
 
 El sistema está diseñado exclusivamente para empresas emisoras que cuenten con un ERP.  
 Su propósito es facilitar:
@@ -71,7 +71,7 @@ No contempla operación para usuarios sin ERP.
 
 ---
 
-# 1.5 Descripción General
+# Descripción General
 
 FluxData será una aplicación web que simula un intermediario tecnológico autorizado por la DIAN.  
 Se integrará con ERPs mediante una API para recibir documentos XML UBL 2.1.
@@ -90,7 +90,7 @@ Exclusivamente para empresas con ERP que generen XML en el formato requerido.
 
 ---
 
-# 1.6 Objetivos del Negocio
+# Objetivos del Negocio
 
 ## Objetivo principal
 Diseñar e implementar una aplicación web que simule el funcionamiento de un intermediario tecnológico entre empresas emisoras (con ERP) y la DIAN.
@@ -104,7 +104,7 @@ Diseñar e implementar una aplicación web que simule el funcionamiento de un in
 
 ---
 
-# 1.7 Características del Producto
+# Características del Producto
 
 - Aplicativo web cliente-servidor accesible por navegador.  
 - Recepción de documentos XML enviados desde ERPs vía API REST.  
@@ -122,7 +122,7 @@ Diseñar e implementar una aplicación web que simule el funcionamiento de un in
 
 ---
 
-# 1.8 Restricciones
+# Restricciones
 
 ## Legales
 - Formato obligatorio: XML UBL 2.1  
@@ -139,7 +139,7 @@ Diseñar e implementar una aplicación web que simule el funcionamiento de un in
 
 ---
 
-# 1.9 Involucrados
+# Involucrados
 
 **Administrador del sistema:**  
 Gestiona configuración, empresas, documentos y validaciones.
