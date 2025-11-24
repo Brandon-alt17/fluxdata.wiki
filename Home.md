@@ -1,4 +1,2 @@
-Welcome to the fluxdata wiki!
-Requerimientos
-   > Requisitos Funcionales
+Welcome to the fluxdata wiki
 
