@@ -1,1 +1,1 @@
-## Requisitos funcionales con validación de Características de Calidad
+## Requisitos funcionales 
