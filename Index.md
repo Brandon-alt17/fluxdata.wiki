@@ -124,17 +124,17 @@ Diseñar e implementar una aplicación web que simule el funcionamiento de un in
 
 # Restricciones
 
-## Legales
+## -Legales
 - Formato obligatorio: XML UBL 2.1  
 - Rangos de numeración aprobados por DIAN  
 - Conservación de documentos (simulada según alcance formativo)
 
-## Técnicas
+## -Técnicas
 - Certificado digital requerido (.pfx / .pem / .key)  
 - Conectividad constante  
 - Cambios normativos pueden invalidar funciones
 
-## Operativas
+## -Operativas
 - Dependencia de certificados digitales y servicios DIAN
 
 ---
