@@ -92,10 +92,10 @@ Exclusivamente para empresas con ERP que generen XML en el formato requerido.
 
 # Objetivos del Negocio
 
-## Objetivo principal
+## - Objetivo principal
 Diseñar e implementar una aplicación web que simule el funcionamiento de un intermediario tecnológico entre empresas emisoras (con ERP) y la DIAN.
 
-## Objetivos específicos
+## - Objetivos específicos
 - Desarrollar una API REST para envío de XML.  
 - Integrar un mecanismo de firma digital.  
 - Validar estructura y contenido del XML según DIAN.  
@@ -124,17 +124,17 @@ Diseñar e implementar una aplicación web que simule el funcionamiento de un in
 
 # Restricciones
 
-## -Legales
+## - Legales
 - Formato obligatorio: XML UBL 2.1  
 - Rangos de numeración aprobados por DIAN  
 - Conservación de documentos (simulada según alcance formativo)
 
-## -Técnicas
+## - Técnicas
 - Certificado digital requerido (.pfx / .pem / .key)  
 - Conectividad constante  
 - Cambios normativos pueden invalidar funciones
 
-## -Operativas
+## - Operativas
 - Dependencia de certificados digitales y servicios DIAN
 
 ---
