@@ -5,14 +5,22 @@
 
 3.Bloqueo de cuenta: Después de 7 intentos fallidos de inicio de sesión, la cuenta se bloquea temporalmente.                        
 
-Autenticación de Dos Factores: Opción en ajustes para habilitar la autenticación de dos factores.
-Verificación de Correo Electrónico: Los usuarios deben verificar su correo electrónico al registrarse.
-Control de Acceso: Los usuarios tienen acceso a diferentes funciones según su rol.
-Formato de contraseña: La contraseña debe cumplir con criterios de complejidad (mayúsculas, minúsculas, números, caracteres especiales).	
-Captcha: Implementación de un CAPTCHA para prevenir accesos automatizados.
-Registro de Actividades: El sistema registra las actividades de inicio de sesión y cierre de sesión.
-Acceso Móvil: Los usuarios pueden iniciar sesión desde dispositivos móviles (Sistemas operativos Android desde Android 8.0 Oreo en adelante).
-Página de Olvido de Contraseña: Una página dedicada para que los usuarios puedan recuperar su contraseña.
+4.Autenticación de Dos Factores: Opción en ajustes para habilitar la autenticación de dos factores.
+
+5.Verificación de Correo Electrónico: Los usuarios deben verificar su correo electrónico al registrarse.
+
+6.Control de Acceso: Los usuarios tienen acceso a diferentes funciones según su rol.
+
+7.Formato de contraseña: La contraseña debe cumplir con criterios de complejidad (mayúsculas, minúsculas, números, caracteres especiales).
+	
+8.Captcha: Implementación de un CAPTCHA para prevenir accesos automatizados.
+
+9.Registro de Actividades: El sistema registra las actividades de inicio de sesión y cierre de sesión.
+
+10.Acceso Móvil: Los usuarios pueden iniciar sesión desde dispositivos móviles (Sistemas operativos Android desde Android 8.0 Oreo en adelante).
+
+11.Página de Olvido de Contraseña: Una página dedicada para que los usuarios puedan recuperar su contraseña.
+
 Visualización de contraseña: Opción para mostrar u ocultar la contraseña ingresada.
 Política de Privacidad: Información sobre cómo se manejan los datos de inicio de sesión.
 Acceso a Términos y Condiciones: Opción para leer y aceptar los términos de servicio durante el registro.
