@@ -1,3 +1,0 @@
-Funcionales
-
-Requerimientos/Requisitos Funcionales
