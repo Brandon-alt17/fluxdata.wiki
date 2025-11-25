@@ -129,3 +129,4 @@ Notificación de Estado de Factura: El sistema debe notificar a los usuarios sob
 El sistema intermediario debe permitir la visualización o descarga de facturas validadas previamente, siempre que estas hayan sido almacenadas como respaldo por el sistema.
 
 64.El administrador puede desbloquear manualmente una cuenta bloqueada.
+---
