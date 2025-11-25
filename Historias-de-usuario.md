@@ -1,3 +1,3 @@
-|aaaa|ffff|ffff|
-|----|----|----| 
+|Actor  |Proposito  |Descripcion  |Flujo Basico | Cursos alternos |
+|-------|-----------|-------------|-------------|-----------------| 
 
