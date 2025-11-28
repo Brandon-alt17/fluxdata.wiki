@@ -273,3 +273,20 @@ No aplican
 |Entorno|Operación normal, en ambiente de producción y pruebas   certificadas|
 |Respuesta|  El sistema genera archivos XML que cumplen 100% con el estándar técnico de la DIAN (estructura, etiquetas, secuencia, firma digital, esquema XSD) y supera las validaciones sin errores.|
 |Medicion|100% de los archivos XML enviados pasan las validaciones oficiales; se puede demostrar la conformidad con ejemplos reales aprobados por la DIAN y registros de respuesta exitosa (status "Document received and accepted").|
+<br>
+
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Mejorar la supervisión del sistema para facilitar la toma de decisiones, detección de fallos y control operativo, permitiendo a los responsables reaccionar a tiempo ante problemas o comportamientos inusuales.|
+|Atributo de calidad|Compatibilidad|
+|Requerimiento no funcional|Debe funcionar correctamente en los navegadores más usados: Chrome, Firefox, Edge y Safari.|
+|Fuente|Usuario final con diferentes navegadores|
+|Estimulo| El usuario accede al sistema desde uno de los navegadores mencionados.|
+|Artefacto|Interfaz web del sistema |
+|Entorno|Uso normal del sistema desde distintos navegadores actualizados|
+|Respuesta|  La interfaz y funcionalidades del sistema se cargan correctamente, sin errores visuales o funcionales en ninguno de los navegadores especificados.|
+|Medicion|100% de las funciones clave son accesibles y operativas en Chrome, Firefox, Edge y Safari; pruebas de compatibilidad superadas con herramientas como BrowserStack o pruebas manuales.|
+
+> ## Confiabilidad de Desempeño
+
+
