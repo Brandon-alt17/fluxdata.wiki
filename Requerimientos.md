@@ -1,4 +1,4 @@
-## Requisitos funcionales 
+# Requisitos funcionales 
 1.Inicio de Sesión: Los usuarios pueden iniciar sesión con su nombre de usuario y contraseña.
 
 2.Validación de Credenciales: El sistema valida el nombre de usuario y la contraseña ingresados.
