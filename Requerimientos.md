@@ -134,7 +134,7 @@ El sistema intermediario debe permitir la visualización o descarga de facturas 
 
 # Requisitos de la interfaz externa o complementario
 
-## Requisitos de la interfaz de usuarios
+###  Requisitos de la interfaz de usuarios
 
 * Diseño responsive: El sistema debe verse bien en celular, tablet y computadora. Se probará con distintas resoluciones.
 
@@ -142,11 +142,11 @@ El sistema intermediario debe permitir la visualización o descarga de facturas 
 
 * Cumplimiento con WCAG: La interfaz debe ser accesible, con buen contraste y etiquetas claras. Se revisará con herramientas online.
 
-## Requisitos de la interfaz de hardware
+### Requisitos de la interfaz de hardware
 
 No aplican
 
-## Requisitos de la interfaz de software
+### Requisitos de la interfaz de software
 
 * Interoperabilidad establecida: El sistema debe poder integrarse exclusivamente con sistemas ERP, desde los cuales se recibirán los documentos electrónicos en formato XML mediante una API.
 
@@ -154,6 +154,6 @@ No aplican
 
 * Robustez del modelo de validación: Validaciones previas a enviar XML a la DIAN para reducir rechazos.
 
-## Requisitos de la interfaz de comunicación
+### Requisitos de la interfaz de comunicación
 
 * Uso de HTTPS: El sistema debe utilizar protocolos seguros (HTTPS) para proteger la información transmitida.
