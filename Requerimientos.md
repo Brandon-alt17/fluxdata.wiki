@@ -289,4 +289,175 @@ No aplican
 
 > ## Confiabilidad de Desempeño
 
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Asegurar la trazabilidad completa de las operaciones importantes del sistema, permitiendo auditorías confiables, previniendo fraudes y garantizando la responsabilidad de los usuarios.|
+|Atributo de calidad|Confiabilidad de Desempeño|
+|Requerimiento no funcional|El sistema debe registrar acciones importantes como crear y recibir documentos. Estos registros deben activarse desde la primera versión y no deben poder editarse.|
+|Fuente|Auditor, administrador, o atacante que intenta ocultar o alterar un rastro de actividad|
+|Estimulo| Se crea, recibe o modifica un documento importante en el sistema.|
+|Artefacto|Sistema de registro de auditoría|
+|Entorno|Operación normal|
+|Respuesta| El sistema registra automáticamente la acción con fecha, hora, usuario y tipo de operación. El log no puede ser editado ni eliminado por usuarios comunes ni administradores.|
+|Medicion|100% de las acciones relevantes quedan registradas; los registros son inmutables y verificables; se validan mediante pruebas de integridad, revisión de archivos de log y ausencia de permisos de modificación.|
+<br>
 
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Garantizar una experiencia fluida y confiable para el usuario, reduciendo la espera en operaciones clave como emisión o validación de documentos, lo que mejora la eficiencia operativa y percepción del servicio.|
+|Atributo de calidad|Confiabilidad de Desempeño|
+|Requerimiento no funcional| El sistema debe responder en menos de 10 segundos en operaciones clave como emitir o validar. Esto se probará con simulaciones antes de entregar.|
+|Fuente|Usuario final que ejecuta procesos críticos|
+|Estimulo| El usuario emite o valida un documento a través del sistema.|
+|Artefacto|Módulo de emisión o validación de documentos|
+|Entorno|Operación normal|
+|Respuesta|  El sistema responde a la acción (emisión o validación) en menos de 10 segundos, devolviendo confirmación o resultado sin error.|
+|Medicion|El 100% de las operaciones clave completan en menos de 10 segundos durante pruebas de carga o simulación, con métricas recolectadas por herramientas de rendimiento|
+<br>
+
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio|Mantener la continuidad operativa del sistema ante fallos externos como caídas del servicio DIAN, evitando pérdidas de tiempo, datos o frustración del usuario.|
+|Atributo de calidad|Confiabilidad de Desempeño|
+|Requerimiento no funcional|Si algo falla (como la DIAN), el sistema debe intentar de nuevo automáticamente. Esto se probará desconectando el servicio.|
+|Fuente|Servicio externo (DIAN) cae o se vuelve temporalmente inaccesible|
+|Estimulo| El sistema intenta conectarse a la DIAN para validar o enviar un documento, pero no recibe respuesta o hay error de conexión.|
+|Artefacto|Módulo de conexión con servicios externos|
+|Entorno|Operación normal con fallo externo simulado|
+|Respuesta|El sistema detecta la falla e intenta nuevamente enviar o validar el documento automáticamente después de un tiempo configurable, sin requerir intervención del usuario.|
+|Medicion|100% de los intentos fallidos son reintentados automáticamente al menos 3 veces; se validará en pruebas desconectando la DIAN y observando la reintentos y registro en logs.|
+<br>
+
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Garantizar la continuidad operativa incluso cuando un servicio externo (como la DIAN) no esté disponible, evitando pérdida de datos, interrupciones en el flujo de trabajo o retrasos para el cliente.|
+|Atributo de calidad|Confiabilidad de Desempeño|
+|Requerimiento no funcional| Debe haber un plan B cuando un servicio externo no funcione, como almacenar los documentos y enviarlos luego.|
+|Fuente|Servicio externo|
+|Estimulo| El sistema intenta enviar o validar un documento, pero no puede conectarse con el servicio externo|
+|Artefacto|Módulo de comunicación con servicios externos|
+|Entorno|Operación normal, con fallo temporal en servicio externo|
+|Respuesta| El sistema guarda el documento en una cola o almacenamiento temporal seguro y reintenta el envío automáticamente cuando el servicio vuelva a estar disponible.|
+|Medicion| 100% de los documentos no enviados quedan almacenados; se reintentan hasta que se confirme recepción; validado mediante simulación de fallo en pruebas funcionales y revisión de logs.|
+<br>
+
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Asegurar un control total del ciclo de vida de cada documento, desde su creación hasta su validación, permitiendo auditorías precisas, cumplimiento normativo y confianza en los procesos del sistema.|
+|Atributo de calidad|Confiabilidad de Desempeño|
+|Requerimiento no funcional| Trazabilidad documental: Desde la creación hasta la validación, cada documento debe dejar un registro. Se hará automáticamente.|
+|Fuente|Auditor interno, supervisor o entidad reguladora|
+|Estimulo|Se solicita el historial de acciones realizadas sobre un documento|
+|Artefacto|Sistema de gestión de documentos y módulo de registro de eventos |
+|Entorno|Operación normal del sistema|
+|Respuesta|  Cada acción relevante sobre el documento genera automáticamente un registro con fecha, hora, usuario, tipo de acción y estado del documento, el cual es accesible para revisión sin alteraciones.|
+|Medicion|100% de los documentos cuentan con trazabilidad completa desde la creación hasta la validación; validado mediante revisión de registros por documento y pruebas de integridad de logs.|
+<br>
+
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Evitar interrupciones del proceso de facturación o gestión documental cuando la DIAN no esté disponible, asegurando que los documentos sean generados y conservados hasta que puedan enviarse, cumpliendo los plazos legales y operativos.|
+|Atributo de calidad|Confiabilidad de Desempeño|
+|Requerimiento no funcional|Continuidad operativa: Si la DIAN no responde, el sistema debe guardar los documentos y enviarlos cuando vuelva el servicio.|
+|Fuente|Servicio externo (DIAN) inactivo o no disponible|
+|Estimulo| El sistema intenta enviar o validar un documento, pero recibe error de conexión o timeout.|
+|Artefacto|Sistema de envío y validación de documentos, cola de envío temporal|
+|Entorno|Operación normal, con falla temporal del servicio externo|
+|Respuesta|  El sistema guarda automáticamente los documentos en un área segura de espera (buffer o cola) y monitorea la disponibilidad del servicio DIAN para reanudar el envío tan pronto como se restablezca.|
+|Medicion| 100% de los documentos que no pueden enviarse por falla externa quedan almacenados; se reenvían automáticamente en cuanto el servicio se restablezca; validado mediante simulación de falla y observación de reenvío correcto.|
+
+> ## Escalabilidad
+
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Permitir el crecimiento progresivo del sistema en cantidad de usuarios y volumen de documentos sin reestructuraciones críticas, asegurando sostenibilidad a largo plazo y facilidad de adaptación.|
+|Atributo de calidad|Escalabilidad|
+|Requerimiento no funcional| Escalabilidad técnica: La arquitectura debe permitir crecer si hay más usuarios o documentos. Esto se demostrará con una explicación o simulación sencilla.Mantenibilidad.|
+|Fuente|Incremento de usuarios, volumen de datos o nuevas funcionalidades requeridas|
+|Estimulo| Se aumenta la cantidad de usuarios concurrentes o de documentos procesados, o se requiere modificar componentes sin afectar el resto del sistema.|
+|Artefacto|Arquitectura del sistema|
+|Entorno|Despliegue en producción con carga creciente o durante
+mantenimiento|
+|Respuesta|  El sistema soporta el aumento mediante escalado horizontal o modular |
+|Medicion| La arquitectura se puede explicar o simular mostrando cómo se añaden recursos (servidores, nodos, módulos) sin necesidad de rediseñar el sistema. La modificación de un componente no impacta negativamente a los demás. Validado por revisión técnica o prueba de carga moderada.|
+<br>
+
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Facilitar la evolución del sistema a largo plazo, permitiendo actualizaciones, correcciones o mejoras sin afectar funcionalidades no relacionadas, reduciendo errores y tiempos de mantenimiento.|
+|Atributo de calidad|Escalabilidad|
+|Requerimiento no funcional| Mantenibilidad: El sistema debe estar dividido por partes (módulos) y con buena organización. Esto permite actualizar sin romper otras partes.|
+|Fuente| Equipo de desarrollo o mantenimiento|
+|Estimulo| Se necesita modificar o actualizar una funcionalidad|
+|Artefacto|Arquitectura lógica del sistema |
+|Entorno|Fase de mantenimiento, actualización o mejora del sistema en
+producción o desarrollo|
+|Respuesta| El sistema permite aplicar cambios localizados en módulos específicos sin que otras partes del sistema se vean afectadas, gracias a una arquitectura desacoplada y bien estructurada.|
+|Medicion|Las actualizaciones se aplican solo en el módulo afectado; no se reportan errores colaterales en pruebas de regresión; validado mediante revisión de arquitectura, análisis de dependencias y control de versiones.|
+<br>
+
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio|  Tener un control completo y ordenado del historial de cambios en el código y documentos, permitiendo revertir errores, revisar modificaciones y facilitar el trabajo colaborativo y la auditoría técnica.|
+|Atributo de calidad|Escalabilidad|
+|Requerimiento no funcional| Documentación clara: El proyecto debe tener manuales simples para usuarios y programadores. Se entregará en PDF o Markdown.|
+|Fuente|Servicio externo (DIAN) cae o se vuelve temporalmente inaccesible|
+|Estimulo|El sistema intenta conectarse a la DIAN para validar o enviar un documento, pero no recibe respuesta o hay error de conexión.|
+|Artefacto|Módulo de conexión con servicios externos|
+|Entorno|Operación normal con fallo externo simulado|
+|Respuesta| El sistema detecta la falla e intenta nuevamente enviar o validar el documento automáticamente después de un tiempo configurable, sin requerir intervención del usuario.|
+|Medicion| 100% de los intentos fallidos son reintentados automáticamente al menos 3 veces; se validará en pruebas desconectando la DIAN y observando la reintentos y registro en logs.|
+<br>
+
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Facilitar la evolución del sistema a largo plazo, permitiendo actualizaciones, correcciones o mejoras sin afectar funcionalidades no relacionadas, reduciendo errores y tiempos de mantenimiento.|
+|Atributo de calidad|Escalabilidad|
+|Requerimiento no funcional| Control de versiones: El código y documentos deben tener historial de cambios usando una herramienta como Git. Se entregará el repositorio|
+|Fuente|Equipo de desarrollo, auditor técnico o líder de proyecto|
+|Estimulo| Se solicita verificar los cambios realizados en una funcionalidad o documento específico.|
+|Artefacto|Repositorio de código fuente y documentación técnica  |
+|Entorno|Durante el desarrollo, pruebas, mantenimiento o entrega final del
+proyecto|
+|Respuesta|  El sistema tiene un repositorio que registra cada cambio con autor, fecha y descripción. Los cambios pueden revertirse, compararse o auditarse fácilmente desde la herramienta.|
+|Medicion|  100% del código y documentos están bajo control de versiones; se puede revisar el historial completo desde el repositorio entregado; validado por revisión directa del repositorio y evidencias de commits bien documentados.|
+<br>
+
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Facilitar la detección, análisis y corrección de fallas técnicas mediante el registro automático de errores del sistema desde el inicio del desarrollo.|
+|Atributo de calidad|Escalabilidad|
+|Requerimiento no funcional| Registro de errores:Los errores deben guardarse automáticamente para poder revisarlos. Se implementará desde el inicio.|
+|Fuente|Sistema en ejecución, usuario que causa un error, o componente interno que falla|
+|Estimulo|Ocurre un error en tiempo de ejecución|
+|Artefacto|Sistema de registro de errores|
+|Entorno|Durante cualquier operación normal o anómala del sistema|
+|Respuesta| El sistema guarda automáticamente información detallada del error ocurrido: mensaje, fecha, módulo afectado y trazabilidad técnica, sin requerir intervención del usuario.|
+|Medicion| 100% de los errores detectados quedan registrados; se valida que los logs incluyan detalles técnicos suficientes para diagnosticar el problema; verificado con pruebas controladas e inspección del archivo o visor de logs.|
+<br>
+
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Permitir el análisis de problemas o comportamientos anómalos del sistema mediante el registro automático de eventos importantes, facilitando la detección de fallas y la mejora continua del sistema.|
+|Atributo de calidad|Escalabilidad|
+|Requerimiento no funcional| Se deben guardar eventos importantes del sistema para poder analizarlos en caso de problema. Se usará alguna herramienta básica.|
+|Fuente|Administrador del sistema, desarrollador o auditor técnico|
+|Estimulo|Ocurre una falla, error o comportamiento inesperado en el sistema|
+|Artefacto|Módulo de registro de eventos (logs) y herramienta de análisis|
+|Entorno|Operación normal del sistema en producción|
+|Respuesta| El sistema registra automáticamente los eventos clave (errores, validaciones, accesos, operaciones críticas) en un archivo o visor, permitiendo su análisis posterior para diagnóstico y corrección.|
+|Medicion| 100% de los eventos importantes quedan registrados; los archivos de log están accesibles para revisión; se valida que los eventos incluyan información útil (fecha, tipo, módulo afectado) y se pueda revisar con una herramienta básica (como tail, notepad, consola o visor de logs).|
+
+> ## Facilidad de uso
+
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Procurar que los usuarios (empresas, administradores y operadores) puedan interactuar con la aplicación web de forma intuitiva y eficiente, reduciendo errores operativos y facilitando el aprendizaje del uso del sistema, especialmente en procesos relacionados con la simulación de envío y validación de documentos electrónicos hacia la DIAN.|
+|Atributo de calidad|Usabilidad |
+|Requerimiento no funcional| La interfaz del sistema debe ser intuitiva y fácil de navegar, permitiendo que un usuario sin conocimiento técnico previo pueda realizar las operaciones principales (registro, inicio de sesión, consulta de estados de los documentos electrónicos simulados) sin requerir capacitación especializada.|
+|Fuente|Usuarios finales, analista de experiencia de usuario (UX), administrador del sistema.|
+|Estimulo|Un usuario accede por primera vez a la aplicación para utilizar las funciones básicas del simulador (registro, autenticación, consulta de estado de los documentos electrónicos simulados).|
+|Artefacto|Interfaz web del sistema, formularios de usuario, menús, vistas principales, guías o ayudas contextuales.|
+|Entorno|Operación normal del sistema en producción|
+|Respuesta|   El usuario puede navegar intuitivamente por las opciones del sistema, comprender fácilmente los pasos necesarios para cada operación, completar formularios sin confusión y finalizar tareas sin necesidad de soporte técnico adicional. El sistema debe mostrar mensajes claros, validaciones comprensibles y retroalimentación inmediata ante errores o acciones exitosas.|
+|Medicion|  El 90% de los textos, botones y acciones deben ser comprensibles sin documentación adicional. También, el sistema debe incluir mensajes de error y éxito claros, visibles y específicos para cada acción realizada.|
