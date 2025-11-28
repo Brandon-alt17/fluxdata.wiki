@@ -132,19 +132,28 @@ El sistema intermediario debe permitir la visualización o descarga de facturas 
 
 ---
 
-Requisitos de la interfaz externa o complementario
-Requisitos de la interfaz de usuarios
-Diseño responsive: El sistema debe verse bien en celular, tablet y computadora. Se probará con distintas resoluciones.
-Modo claro/oscuro: Debe ofrecer un botón para cambiar entre modo claro y oscuro en la interfaz.
-Cumplimiento con WCAG: La interfaz debe ser accesible, con buen contraste y etiquetas claras. Se revisará con herramientas online.
+# Requisitos de la interfaz externa o complementario
 
-Requisitos de la interfaz de hardware
-	No aplican
+## Requisitos de la interfaz de usuarios
 
-Requisitos de la interfaz de software
-Interoperabilidad establecida: El sistema debe poder integrarse exclusivamente con sistemas ERP, desde los cuales se recibirán los documentos electrónicos en formato XML mediante una API.
-Estandarización de información: Uso obligatorio del formato UBL 2.1 definido por la DIAN.
-Robustez del modelo de validación: Validaciones previas a enviar XML a la DIAN para reducir rechazos.
+* Diseño responsive: El sistema debe verse bien en celular, tablet y computadora. Se probará con distintas resoluciones.
 
-Requisitos de la interfaz de comunicación
-Uso de HTTPS: El sistema debe utilizar protocolos seguros (HTTPS) para proteger la información transmitida.
+* Modo claro/oscuro: Debe ofrecer un botón para cambiar entre modo claro y oscuro en la interfaz.
+
+* Cumplimiento con WCAG: La interfaz debe ser accesible, con buen contraste y etiquetas claras. Se revisará con herramientas online.
+
+## Requisitos de la interfaz de hardware
+
+No aplican
+
+## Requisitos de la interfaz de software
+
+* Interoperabilidad establecida: El sistema debe poder integrarse exclusivamente con sistemas ERP, desde los cuales se recibirán los documentos electrónicos en formato XML mediante una API.
+
+* Estandarización de información: Uso obligatorio del formato UBL 2.1 definido por la DIAN.
+
+* Robustez del modelo de validación: Validaciones previas a enviar XML a la DIAN para reducir rechazos.
+
+## Requisitos de la interfaz de comunicación
+
+* Uso de HTTPS: El sistema debe utilizar protocolos seguros (HTTPS) para proteger la información transmitida.
