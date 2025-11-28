@@ -162,3 +162,93 @@ No aplican
 ### Requisitos de la interfaz de comunicación
 
 * Uso de HTTPS: El sistema debe utilizar protocolos seguros (HTTPS) para proteger la información transmitida.
+
+---
+
+# Requerimientos no funcionales con escenarios 
+> ## Seguridad 
+
+
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio|Proteger los datos sensibles de los usuarios para garantizar la confianza y cumplimiento de normativas de protección de datos, contribuyendo a la retención de clientes y cumplimiento legal.|
+|Atributo de calidad|Seguridad|
+|Requerimiento no funcional|Los datos importantes como documentos y contraseñas deben estar cifrados en todo momento (almacenados y enviados). Esto debe estar activo desde la primera versión y puede comprobarse revisando el código y los archivos.|
+|Fuente|Usuario malicioso o atacante externo|
+|Estimulo|Intento de acceso no autorizado a los datos almacenados o interceptación durante la transmisión.|
+|Artefacto|Base de datos del sistema y canal de comunicación|
+|Entorno|Operación normal del sistema|
+|Respuesta|Los datos permanecen cifrados, no son legibles para terceros no autorizados, ni durante su almacenamiento ni durante la transmisión.|
+|Medicion|100% de los datos sensibles están cifrados en reposo y en tránsito, verificable mediante revisión de código, auditorías de archivos y pruebas de penetración.|
+<br>
+
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Garantizar la integridad de la aplicación web y proteger a los usuarios frente a ataques, fortaleciendo la reputación del sistema y reduciendo el riesgo de incidentes de seguridad que afecten la confianza de los clientes.|
+|Atributo de calidad|Seguridad|
+|Requerimiento no funcional|El sistema debe prevenir ataques como XSS y CSRF usando filtros de entrada y tokens de seguridad desde el inicio del desarrollo. Esto se valida con pruebas de seguridad.|
+|Fuente|Usuario malicioso|
+|Estimulo| El atacante intenta inyectar scripts maliciosos o realizar acciones fraudulentas mediante solicitudes forjadas.|
+|Artefacto| Interfaz web del sistema|
+|Entorno|Operación normal de la aplicacion|
+|Respuesta|El sistema bloquea las entradas maliciosas mediante filtros y rechaza solicitudes sin el token válido de seguridad.|
+|Medicion|100% de las pruebas de seguridad sobre XSS y CSRF superadas, sin vulnerabilidades detectadas en los reportes de pruebas de penetración y herramientas de análisis de seguridad.|
+<br>
+
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Proteger la base de datos contra ataques de inyección SQL, garantizando la integridad de la información y el correcto funcionamiento del sistema para evitar daños a la imagen corporativa y sanciones regulatorias.|
+|Atributo de calidad|Seguridad|
+|Requerimiento no funcional|Se deben usar consultas seguras (parametrizadas o con ORM) desde el principio del proyecto. Esto se puede revisar en el código fuente.|
+|Fuente|Usuario malicioso|
+|Estimulo| El atacante envía datos manipulados con el objetivo de alterar las consultas SQL.|
+|Artefacto| Módulo de acceso a datos (consultas SQL / ORM).|
+|Entorno|Operación normal del sistema.|
+|Respuesta|El sistema ejecuta solo consultas seguras (parametrizadas o gestionadas por ORM), por lo que los intentos de inyección SQL no surten efecto.|
+|Medicion|100% de las consultas revisadas en el código fuente son seguras; las herramientas de análisis estático no detectan riesgos de inyección SQL.|
+<br>
+
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Garantizar la disponibilidad y recuperación de la información ante posibles fallos o incidentes, reduciendo el riesgo de pérdida de datos y asegurando la continuidad del servicio.|
+|Atributo de calidad|Seguridad|
+|Requerimiento no funcional|Se deben hacer copias de seguridad automáticamente cada día. Se simulará con scripts o tareas programadas.|
+|Fuente|Fallo del sistema o incidente que provoca pérdida de información (por 	ejemplo: error humano, fallo de hardware, ataque de ransomware).|
+|Estimulo| Se produce un evento que ocasiona pérdida parcial o total de datos.|
+|Artefacto| Base de datos y archivos del sistema.|
+|Entorno|Operación normal del sistema.|
+|Respuesta|El sistema genera y almacena una copia de seguridad completa automáticamente cada día mediante scripts o tareas programadas, lo que permite recuperar la información en caso de fallo.|
+|Medicion|100% de los días hay una copia de seguridad generada y almacenada de forma correcta, validada por revisión de los archivos de respaldo o registros de los scripts.|
+<br>
+
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Garantizar la autenticidad y la integridad de los documentos generados por el sistema, fortaleciendo la confianza de los usuarios y evitando fraudes o alteraciones.|
+|Atributo de calidad|Seguridad|
+|Requerimiento no funcional|Cada documento debe tener una firma y un código para verificar que es verdadero. Se validará con lectores QR.|
+|Fuente|Usuario o entidad que necesita comprobar la validez del documento.|
+|Estimulo| Se presenta un documento para validación, o se intenta falsificar uno para hacerlo pasar como oficial.|
+|Artefacto| Documento emitido por el sistema|
+|Entorno|Uso normal del sistema por parte de usuarios internos y externos.|
+|Respuesta| El documento contiene una firma digital y un código único (ej. QR) que permite validar su autenticidad accediendo al sistema o escaneando el código.|
+|Medicion|100% de los documentos generados incluyen firma y código; el sistema puede verificar su autenticidad correctamente mediante el lector QR o búsqueda por código.|
+
+> ## Capacidad de interacción
+ 
+Objetivo de Negocio: Facilitar la administración y configuración del sistema por parte de usuarios autorizados, reduciendo tiempos operativos y disminuyendo errores técnicos.
+
+Atributo de Calidad: Capacidad de interacción
+
+Requerimiento No Funcional:  El sistema debe permitir cambiar fácilmente cosas como rangos o certificados desde una interfaz. 
+
+Fuente: Administrador del sistema o personal autorizado
+
+Estímulo: El administrador desea actualizar un rango de acceso o subir un nuevo certificado digital al sistema.
+
+Artefacto:Interfaz administrativa del sistema
+
+Entorno: Operación normal del sistema, en modo de configuración
+
+Respuesta: El sistema proporciona una interfaz clara, accesible y segura donde se pueden modificar estos valores sin necesidad de intervención técnica o manipulación directa de archivos internos.
+
+Medición: El 100% de los cambios de rangos o certificados pueden realizarse desde la interfaz sin editar el código ni bases de datos; tiempo promedio de configuración 2 minutos; pruebas de usabilidad superadas.
