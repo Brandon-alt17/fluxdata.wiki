@@ -235,20 +235,41 @@ No aplican
 
 > ## Capacidad de interacción
  
-Objetivo de Negocio: Facilitar la administración y configuración del sistema por parte de usuarios autorizados, reduciendo tiempos operativos y disminuyendo errores técnicos.
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Facilitar la administración y configuración del sistema por parte de usuarios autorizados, reduciendo tiempos operativos y disminuyendo errores técnicos.|
+|Atributo de calidad|Capacidad de interacción|
+|Requerimiento no funcional|El sistema debe permitir cambiar fácilmente cosas como rangos o certificados desde una interfaz.|
+|Fuente|Administrador del sistema o personal autorizado|
+|Estimulo| El administrador desea actualizar un rango de acceso o subir un nuevo certificado digital al sistema.|
+|Artefacto| Interfaz administrativa del sistema|
+|Entorno|Operación normal del sistema, en modo de configuración|
+|Respuesta| El sistema proporciona una interfaz clara, accesible y segura donde se pueden modificar estos valores sin necesidad de intervención técnica o manipulación directa de archivos internos.|
+|Medicion|El 100% de los cambios de rangos o certificados pueden realizarse desde la interfaz sin editar el código ni bases de datos; tiempo promedio de configuración 2 minutos; pruebas de usabilidad superadas.|
+<br>
 
-Atributo de Calidad: Capacidad de interacción
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Mejorar la supervisión del sistema para facilitar la toma de decisiones, detección de fallos y control operativo, permitiendo a los responsables reaccionar a tiempo ante problemas o comportamientos inusuales.|
+|Atributo de calidad|Capacidad de interacción|
+|Requerimiento no funcional|El sistema debe tener una pantalla que muestre número de errores, respuestas y documentos generados.|
+|Fuente|Administrador del sistema o usuario encargado del monitoreo|
+|Estimulo| El administrador desea verificar el estado operativo del sistema mediante indicadores clave.|
+|Artefacto| Pantalla de monitoreo|
+|Entorno|Operación normal del sistema|
+|Respuesta|  El sistema presenta en una sola vista los siguientes datos actualizados: cantidad de errores detectados, número de respuestas procesadas, y cantidad de documentos generados.|
+|Medicion|El 100% de los datos clave visibles desde la interfaz; se actualizan en tiempo real o cada cierto intervalo definido; el acceso a la pantalla requiere menos de 3 clics desde el inicio; usuarios reportan alta claridad en pruebas de usabilidad.|
 
-Requerimiento No Funcional:  El sistema debe permitir cambiar fácilmente cosas como rangos o certificados desde una interfaz. 
+> ## Compatibilidad 
 
-Fuente: Administrador del sistema o personal autorizado
-
-Estímulo: El administrador desea actualizar un rango de acceso o subir un nuevo certificado digital al sistema.
-
-Artefacto:Interfaz administrativa del sistema
-
-Entorno: Operación normal del sistema, en modo de configuración
-
-Respuesta: El sistema proporciona una interfaz clara, accesible y segura donde se pueden modificar estos valores sin necesidad de intervención técnica o manipulación directa de archivos internos.
-
-Medición: El 100% de los cambios de rangos o certificados pueden realizarse desde la interfaz sin editar el código ni bases de datos; tiempo promedio de configuración 2 minutos; pruebas de usabilidad superadas.
+|Elemento|Descripcion|
+|--------|-----------|
+|Objetivo de negocio| Cumplir con los requisitos técnicos y legales exigidos por la DIAN, evitando rechazos de documentos, sanciones y garantizando la validez jurídica de la información enviada.|
+|Atributo de calidad|Compatibilidad|
+|Requerimiento no funcional|El sistema debe seguir las reglas de la DIAN, incluyendo estructuras XML y validaciones. Se revisará con ejemplos reales.|
+|Fuente|DIAN|
+|Estimulo| Se genera y transmite un documento electrónico|
+|Artefacto|Generador de XML y módulo de validación DIAN|
+|Entorno|Operación normal, en ambiente de producción y pruebas   certificadas|
+|Respuesta|  El sistema genera archivos XML que cumplen 100% con el estándar técnico de la DIAN (estructura, etiquetas, secuencia, firma digital, esquema XSD) y supera las validaciones sin errores.|
+|Medicion|100% de los archivos XML enviados pasan las validaciones oficiales; se puede demostrar la conformidad con ejemplos reales aprobados por la DIAN y registros de respuesta exitosa (status "Document received and accepted").|
