@@ -1,4 +1,5 @@
-## HU-01 – Enviar facturas XML
+# ROL: Empresa emisora
+> ## HU-01 – Enviar facturas XML
 
 | Parámetro        | Especificación                                                                 |
 |------------------|---------------------------------------------------------------------------------|
@@ -9,7 +10,7 @@
 | Prioridad        | Alta                                                                            |
 <br>
 
-## HU-02 – Ver estado de facturas enviadas
+> ## HU-02 – Ver estado de facturas enviadas
 
 | Parámetro        | Especificación                                                      |
 |------------------|----------------------------------------------------------------------|
@@ -20,7 +21,7 @@
 | Prioridad        | Alta                                                                 |
 <br>
 
-## HU-03 – Cargar certificado digital
+> ## HU-03 – Cargar certificado digital
 
 | Parámetro   | Especificación                                                                 |
 |-------------|---------------------------------------------------------------------------------|
@@ -31,7 +32,7 @@
 | Prioridad   | Alta |
 <br>
 
-## HU-04 – Descargar PDF y XML
+> ## HU-04 – Descargar PDF y XML
 
 | Parámetro   | Especificación                                                                    |
 |-------------|------------------------------------------------------------------------------------|
@@ -42,7 +43,7 @@
 | Prioridad   | Media |
 <br>
 
-## HU-05 – Registrar notas crédito
+> ## HU-05 – Registrar notas crédito
 
 | Parámetro   | Especificación                                                               |
 |-------------|-------------------------------------------------------------------------------|
@@ -53,7 +54,7 @@
 | Prioridad   | Alta |
 <br>
 
-## HU-06 – Notificaciones de rechazo
+> ## HU-06 – Notificaciones de rechazo
 
 | Parámetro   | Especificación                                                                       |
 |-------------|---------------------------------------------------------------------------------------|
@@ -64,7 +65,7 @@
 | Prioridad   | Alta |
 <br>
 
-## HU-07 – Consultar estado de una factura
+> ## HU-07 – Consultar estado de una factura
 
 | Parámetro   | Especificación                                                                  |
 |-------------|----------------------------------------------------------------------------------|
@@ -75,7 +76,7 @@
 | Prioridad   | Media |
 <br>
 
-## HU-08 – Emitir factura electrónica
+> ## HU-08 – Emitir factura electrónica
 
 | Parámetro   | Especificación                                                                    |
 |-------------|------------------------------------------------------------------------------------|
@@ -86,7 +87,7 @@
 | Prioridad   | Alta |
 <br>
 
-## HU-09 – Registrar cliente
+> ## HU-09 – Registrar cliente
 
 | Parámetro   | Especificación                                                                       |
 |-------------|---------------------------------------------------------------------------------------|
@@ -97,7 +98,7 @@
 | Prioridad   | Media |
 <br>
 
-## HU-10 – Actualizar cliente
+> ## HU-10 – Actualizar cliente
 
 | Parámetro   | Especificación                                                          |
 |-------------|--------------------------------------------------------------------------|
@@ -108,7 +109,7 @@
 | Prioridad   | Media |
 <br>
 
-## HU-11 – Eliminar cliente
+> ## HU-11 – Eliminar cliente
 
 | Parámetro   | Especificación                                              |
 |-------------|--------------------------------------------------------------|
@@ -119,7 +120,7 @@
 | Prioridad   | Baja |
 <br>
 
-## HU-12 – Buscar cliente
+> ## HU-12 – Buscar cliente
 
 | Parámetro   | Especificación                                                         |
 |-------------|-------------------------------------------------------------------------|
@@ -130,7 +131,7 @@
 | Prioridad   | Media |
 <br>
 
-## HU-13 – Actualizar datos fiscales/técnicos
+> ## HU-13 – Actualizar datos fiscales/técnicos
 
 | Parámetro   | Especificación                                                                    |
 |-------------|------------------------------------------------------------------------------------|
@@ -141,7 +142,7 @@
 | Prioridad   | Media |
 <br>
 
-## HU-14 – Buscar factura
+> ## HU-14 – Buscar factura
 
 | Parámetro   | Especificación                                                                    |
 |-------------|------------------------------------------------------------------------------------|
@@ -152,7 +153,7 @@
 | Prioridad   | Media |
 <br>
 
-## HU-15 – Filtrar facturas por fecha
+> ## HU-15 – Filtrar facturas por fecha
 
 | Parámetro   | Especificación                                                                |
 |-------------|--------------------------------------------------------------------------------|
@@ -163,7 +164,7 @@
 | Prioridad   | Baja |
 <br>
 
-## HU-16 – Ver detalle de factura
+> ## HU-16 – Ver detalle de factura
 
 | Parámetro   | Especificación                                                                      |
 |-------------|--------------------------------------------------------------------------------------|
@@ -174,7 +175,7 @@
 | Prioridad   | Media |
 <br>
 
-## HU-17 – Descargar PDF/XML
+> ## HU-17 – Descargar PDF/XML
 
 | Parámetro   | Especificación                                                        |
 |-------------|------------------------------------------------------------------------|
@@ -185,8 +186,83 @@
 | Prioridad   | Media |
 <br>
 
+# ROL: Administrador
+> ## HU-A1 – Registrar nuevas empresas emisoras
 
+| Parámetro   | Especificación                                                                      |
+|-------------|--------------------------------------------------------------------------------------|
+| Como        | Administrador                                                                        |
+| Quiero      | Registrar nuevas empresas emisoras                                                   |
+| Para        | Que puedan usar el sistema                                                           |
+| Criterios   | - Validar campos obligatorios<br>- Asignar estado inicial “Pendiente”<br>- Crear usuario administrador de empresa |
+| Prioridad   | Alta                                                                                 |
+<br>
 
+> ## HU-A2 – Ver facturas procesadas por empresa
+
+| Parámetro   | Especificación                                                                 |
+|-------------|---------------------------------------------------------------------------------|
+| Como        | Administrador                                                                   |
+| Quiero      | Ver todas las facturas procesadas por cada empresa                              |
+| Para        | Controlar el estado general del sistema                                         |
+| Criterios   | - Mostrar listado por empresa<br>- Permitir filtrar por estado (Aceptada/Rechazada/En proceso) |
+| Prioridad   | Alta                                                                            |
+<br>
+
+> ## HU-A3 – Ver errores de conexión con DIAN
+
+| Parámetro   | Especificación                                                                       |
+|-------------|---------------------------------------------------------------------------------------|
+| Como        | Administrador                                                                         |
+| Quiero      | Ver los errores de conexión con la DIAN                                               |
+| Para        | Detectar fallas y solucionarlas rápidamente                                           |
+| Criterios   | - Mostrar mensaje de error<br>- Registrar fecha y empresa afectada<br>- Indicador de severidad |
+| Prioridad   | Alta |
+<br>
+
+> ## HU-A4 – Validar datos de empresa
+
+| Parámetro   | Especificación                                                                        |
+|-------------|----------------------------------------------------------------------------------------|
+| Como        | Administrador                                                                          |
+| Quiero      | Validar que los datos de una empresa sean correctos                                    |
+| Para        | Habilitar su cuenta en el sistema                                                      |
+| Criterios   | - Revisar NIT<br>- Validar correo<br>- Verificar representante legal                  |
+| Prioridad   | Alta |
+<br>
+
+> ## HU-A5 – Estadísticas generales del sistema
+
+| Parámetro   | Especificación                                                                              |
+|-------------|----------------------------------------------------------------------------------------------|
+| Como        | Administrador                                                                                |
+| Quiero      | Ver estadísticas generales                                                                   |
+| Para        | Conocer cuántas facturas han sido procesadas y cuántas fueron aceptadas                     |
+| Criterios   | - Mostrar gráfico de totales<br>- Tasa de aceptación/rechazo<br>- Total por empresa         |
+| Prioridad   | Media |
+<br>
+
+> ## HU-A6 – Reportes globales del sistema
+
+| Parámetro   | Especificación                                                                        |
+|-------------|----------------------------------------------------------------------------------------|
+| Como        | Administrador                                                                          |
+| Quiero      | Generar y exportar reportes de facturación global                                      |
+| Para        | Analizar el comportamiento del sistema y de las empresas registradas                   |
+| Criterios   | - Exportar a PDF/Excel<br>- Permitir filtros por fecha<br>- Agrupar por empresa        |
+| Prioridad   | Media |
+<br>
+
+> ## HU-A7 – Resumen de facturas emitidas
+
+| Parámetro   | Especificación                                                                  |
+|-------------|----------------------------------------------------------------------------------|
+| Como        | Usuario de empresa                                                               |
+| Quiero      | Ver un resumen de mis facturas emitidas                                          |
+| Para        | Tener control de la actividad mensual                                            |
+| Criterios   | - Mostrar cantidad total del mes<br>- Mostrar aceptadas/rechazadas<br>- Totales monetarios |
+| Prioridad   | Media |
+<br>
 
 
 
