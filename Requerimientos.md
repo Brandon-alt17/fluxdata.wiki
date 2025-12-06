@@ -171,293 +171,295 @@ No aplican
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio|Proteger los datos sensibles de los usuarios para garantizar la confianza y cumplimiento de normativas de protección de datos, contribuyendo a la retención de clientes y cumplimiento legal.|
-|Atributo de calidad|Seguridad|
-|Requerimiento no funcional|Los datos importantes como documentos y contraseñas deben estar cifrados en todo momento (almacenados y enviados). Esto debe estar activo desde la primera versión y puede comprobarse revisando el código y los archivos.|
-|Fuente|Usuario malicioso o atacante externo|
-|Estimulo|Intento de acceso no autorizado a los datos almacenados o interceptación durante la transmisión.|
-|Artefacto|Base de datos del sistema y canal de comunicación|
-|Entorno|Operación normal del sistema|
-|Respuesta|Los datos permanecen cifrados, no son legibles para terceros no autorizados, ni durante su almacenamiento ni durante la transmisión.|
-|Medicion|100% de los datos sensibles están cifrados en reposo y en tránsito, verificable mediante revisión de código, auditorías de archivos y pruebas de penetración.|
+| Objetivo de negocio | Proteger la información sensible de las empresas y garantizar la confidencialidad durante el proceso de validación. |
+| Atributo de calidad | Seguridad |
+| Requerimiento no funcional | Los datos importantes como documentos y contraseñas deben estar cifrados en todo momento (almacenados y enviados). Esto debe estar activo desde la primera versión y puede comprobarse revisando el código y los archivos. |
+| Fuente | Arquitecto / Líder técnico |
+| Estímulo | Acceso no autorizado o interceptación de información durante el uso del sistema. |
+| Artefacto | Módulo de validación y base de datos del validador. |
+| Entorno | Operación normal del sistema. |
+| Respuesta | El sistema cifra automáticamente toda la información almacenada y transmitida. |
+| Medición | 100% de los datos sensibles deben estar cifrados (AES-256 o equivalente) en reposo y en tránsito. |
 <br>
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio| Garantizar la integridad de la aplicación web y proteger a los usuarios frente a ataques, fortaleciendo la reputación del sistema y reduciendo el riesgo de incidentes de seguridad que afecten la confianza de los clientes.|
-|Atributo de calidad|Seguridad|
-|Requerimiento no funcional|El sistema debe prevenir ataques como XSS y CSRF usando filtros de entrada y tokens de seguridad desde el inicio del desarrollo. Esto se valida con pruebas de seguridad.|
-|Fuente|Usuario malicioso|
-|Estimulo| El atacante intenta inyectar scripts maliciosos o realizar acciones fraudulentas mediante solicitudes forjadas.|
-|Artefacto| Interfaz web del sistema|
-|Entorno|Operación normal de la aplicacion|
-|Respuesta|El sistema bloquea las entradas maliciosas mediante filtros y rechaza solicitudes sin el token válido de seguridad.|
-|Medicion|100% de las pruebas de seguridad sobre XSS y CSRF superadas, sin vulnerabilidades detectadas en los reportes de pruebas de penetración y herramientas de análisis de seguridad.|
+| Objetivo de negocio | Evitar vulnerabilidades que puedan comprometer la integridad del sistema validador y de los documentos procesados. |
+| Atributo de calidad | Seguridad |
+| Requerimiento no funcional | El sistema debe prevenir ataques como XSS y CSRF usando filtros de entrada y tokens de seguridad desde el inicio del desarrollo. Esto se valida con pruebas de seguridad. |
+| Fuente | Líder de desarrollo / OWASP |
+| Estímulo | Intento de ataque mediante inyección o manipulación del navegador. |
+| Artefacto | Interfaz web y endpoints del validador. |
+| Entorno | Operación normal con usuarios ingresando datos. |
+| Respuesta | El sistema bloquea cualquier dato malicioso y valida tokens de seguridad en cada solicitud. |
+| Medición | 0 vulnerabilidades críticas detectadas en pruebas OWASP. |
 <br>
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio| Proteger la base de datos contra ataques de inyección SQL, garantizando la integridad de la información y el correcto funcionamiento del sistema para evitar daños a la imagen corporativa y sanciones regulatorias.|
-|Atributo de calidad|Seguridad|
-|Requerimiento no funcional|Se deben usar consultas seguras (parametrizadas o con ORM) desde el principio del proyecto. Esto se puede revisar en el código fuente.|
-|Fuente|Usuario malicioso|
-|Estimulo| El atacante envía datos manipulados con el objetivo de alterar las consultas SQL.|
-|Artefacto| Módulo de acceso a datos (consultas SQL / ORM).|
-|Entorno|Operación normal del sistema.|
-|Respuesta|El sistema ejecuta solo consultas seguras (parametrizadas o gestionadas por ORM), por lo que los intentos de inyección SQL no surten efecto.|
-|Medicion|100% de las consultas revisadas en el código fuente son seguras; las herramientas de análisis estático no detectan riesgos de inyección SQL.|
+| Objetivo de negocio | Garantizar que la información procesada por el validador no sea alterada mediante inyecciones SQL. |
+| Atributo de calidad | Seguridad |
+| Requerimiento no funcional | Se deben usar consultas seguras (parametrizadas o con ORM) desde el principio del proyecto. Esto se puede revisar en el código fuente. |
+| Fuente | Estándares OWASP / equipo de desarrollo |
+| Estímulo | Intento de inyección SQL o manipulación de consultas. |
+| Artefacto | Módulos de acceso a datos del validador. |
+| Entorno | Ejecución normal del sistema con consultas a la base de datos. |
+| Respuesta | El sistema solo ejecuta consultas parametrizadas o generadas por ORM. |
+| Medición | 100% de las consultas deben pasar revisión de seguridad (sin concatenación directa de parámetros). |
 <br>
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio| Garantizar la disponibilidad y recuperación de la información ante posibles fallos o incidentes, reduciendo el riesgo de pérdida de datos y asegurando la continuidad del servicio.|
-|Atributo de calidad|Seguridad|
-|Requerimiento no funcional|Se deben hacer copias de seguridad automáticamente cada día. Se simulará con scripts o tareas programadas.|
-|Fuente|Fallo del sistema o incidente que provoca pérdida de información (por 	ejemplo: error humano, fallo de hardware, ataque de ransomware).|
-|Estimulo| Se produce un evento que ocasiona pérdida parcial o total de datos.|
-|Artefacto| Base de datos y archivos del sistema.|
-|Entorno|Operación normal del sistema.|
-|Respuesta|El sistema genera y almacena una copia de seguridad completa automáticamente cada día mediante scripts o tareas programadas, lo que permite recuperar la información en caso de fallo.|
-|Medicion|100% de los días hay una copia de seguridad generada y almacenada de forma correcta, validada por revisión de los archivos de respaldo o registros de los scripts.|
+| Objetivo de negocio | Garantizar la disponibilidad y recuperación de la información validada por el sistema. |
+| Atributo de calidad | Seguridad |
+| Requerimiento no funcional | Se deben hacer copias de seguridad automáticamente cada día. Se simulará con scripts o tareas programadas. |
+| Fuente | Arquitectura / DevOps |
+| Estímulo | Pérdida o daño de información por falla del sistema. |
+| Artefacto | Base de datos del validador. |
+| Entorno | Mantenimiento y operación diaria. |
+| Respuesta | El sistema genera backups automáticos y verifica su integridad. |
+| Medición | 1 backup exitoso por día, con verificación de integridad (checksum válido). |
 <br>
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio| Garantizar la autenticidad y la integridad de los documentos generados por el sistema, fortaleciendo la confianza de los usuarios y evitando fraudes o alteraciones.|
-|Atributo de calidad|Seguridad|
-|Requerimiento no funcional|Cada documento debe tener una firma y un código para verificar que es verdadero. Se validará con lectores QR.|
-|Fuente|Usuario o entidad que necesita comprobar la validez del documento.|
-|Estimulo| Se presenta un documento para validación, o se intenta falsificar uno para hacerlo pasar como oficial.|
-|Artefacto| Documento emitido por el sistema|
-|Entorno|Uso normal del sistema por parte de usuarios internos y externos.|
-|Respuesta| El documento contiene una firma digital y un código único (ej. QR) que permite validar su autenticidad accediendo al sistema o escaneando el código.|
-|Medicion|100% de los documentos generados incluyen firma y código; el sistema puede verificar su autenticidad correctamente mediante el lector QR o búsqueda por código.|
+| Objetivo de negocio | Garantizar la autenticidad de los documentos validados y evitar falsificaciones. |
+| Atributo de calidad | Seguridad |
+| Requerimiento no funcional | Cada documento debe tener una firma y un código para verificar que es verdadero. Se validará con lectores QR. |
+| Fuente | Lineamientos DIAN / líder técnico |
+| Estímulo | Consulta o verificación de un documento validado. |
+| Artefacto | Documentos electrónicos validados por el sistema. |
+| Entorno | Operación del sistema y validación de documentos. |
+| Respuesta | El sistema genera y valida códigos únicos (CUFE/Código QR) asociados al documento. |
+| Medición | 100% de los documentos deben ser verificables mediante QR o CUFE sin error. |
 
 > ## Capacidad de interacción
  
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio| Facilitar la administración y configuración del sistema por parte de usuarios autorizados, reduciendo tiempos operativos y disminuyendo errores técnicos.|
-|Atributo de calidad|Capacidad de interacción|
-|Requerimiento no funcional|El sistema debe permitir cambiar fácilmente cosas como rangos o certificados desde una interfaz.|
-|Fuente|Administrador del sistema o personal autorizado|
-|Estimulo| El administrador desea actualizar un rango de acceso o subir un nuevo certificado digital al sistema.|
-|Artefacto| Interfaz administrativa del sistema|
-|Entorno|Operación normal del sistema, en modo de configuración|
-|Respuesta| El sistema proporciona una interfaz clara, accesible y segura donde se pueden modificar estos valores sin necesidad de intervención técnica o manipulación directa de archivos internos.|
-|Medicion|El 100% de los cambios de rangos o certificados pueden realizarse desde la interfaz sin editar el código ni bases de datos; tiempo promedio de configuración 2 minutos; pruebas de usabilidad superadas.|
+| Objetivo de negocio | Permitir que los administradores gestionen parámetros críticos del validador sin intervención técnica. |
+| Atributo de calidad | Capacidad de interacción |
+| Requerimiento no funcional | El sistema debe permitir cambiar fácilmente cosas como rangos o certificados desde una interfaz. |
+| Fuente | Administrador / Operaciones |
+| Estímulo | Necesidad de actualizar certificados de firma o rangos autorizados para validación. |
+| Artefacto | Panel de configuración del validador. |
+| Entorno | Operación normal del sistema. |
+| Respuesta | El sistema permite modificar y guardar cambios sin requerir acceso al servidor. |
+| Medición | Las configuraciones deben actualizarse correctamente en menos de 5 segundos. |
 <br>
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio| Mejorar la supervisión del sistema para facilitar la toma de decisiones, detección de fallos y control operativo, permitiendo a los responsables reaccionar a tiempo ante problemas o comportamientos inusuales.|
-|Atributo de calidad|Capacidad de interacción|
-|Requerimiento no funcional|El sistema debe tener una pantalla que muestre número de errores, respuestas y documentos generados.|
-|Fuente|Administrador del sistema o usuario encargado del monitoreo|
-|Estimulo| El administrador desea verificar el estado operativo del sistema mediante indicadores clave.|
-|Artefacto| Pantalla de monitoreo|
-|Entorno|Operación normal del sistema|
-|Respuesta|  El sistema presenta en una sola vista los siguientes datos actualizados: cantidad de errores detectados, número de respuestas procesadas, y cantidad de documentos generados.|
-|Medicion|El 100% de los datos clave visibles desde la interfaz; se actualizan en tiempo real o cada cierto intervalo definido; el acceso a la pantalla requiere menos de 3 clics desde el inicio; usuarios reportan alta claridad en pruebas de usabilidad.|
+| Objetivo de negocio | Facilitar el seguimiento del estado y rendimiento del validador en tiempo real. |
+| Atributo de calidad | Capacidad de interacción |
+| Requerimiento no funcional | El sistema debe tener una pantalla que muestre número de errores, respuestas y documentos generados. |
+| Fuente | Administrador / área operativa |
+| Estímulo | Necesidad de revisar el comportamiento del sistema y detectar fallos o picos de carga. |
+| Artefacto | Dashboard del validador. |
+| Entorno | Operación normal con documentos siendo validados. |
+| Respuesta | El sistema actualiza y muestra métricas en tiempo real. |
+| Medición | La pantalla debe actualizar datos cada 5 segundos o menos. |
 
 > ## Compatibilidad 
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio| Cumplir con los requisitos técnicos y legales exigidos por la DIAN, evitando rechazos de documentos, sanciones y garantizando la validez jurídica de la información enviada.|
-|Atributo de calidad|Compatibilidad|
-|Requerimiento no funcional|El sistema debe seguir las reglas de la DIAN, incluyendo estructuras XML y validaciones. Se revisará con ejemplos reales.|
-|Fuente|DIAN|
-|Estimulo| Se genera y transmite un documento electrónico|
-|Artefacto|Generador de XML y módulo de validación DIAN|
-|Entorno|Operación normal, en ambiente de producción y pruebas   certificadas|
-|Respuesta|  El sistema genera archivos XML que cumplen 100% con el estándar técnico de la DIAN (estructura, etiquetas, secuencia, firma digital, esquema XSD) y supera las validaciones sin errores.|
-|Medicion|100% de los archivos XML enviados pasan las validaciones oficiales; se puede demostrar la conformidad con ejemplos reales aprobados por la DIAN y registros de respuesta exitosa (status "Document received and accepted").|
+| Objetivo de negocio | Garantizar que el validador procese documentos electrónicos de acuerdo con los estándares exigidos por la DIAN. |
+| Atributo de calidad | Compatibilidad |
+| Requerimiento no funcional | El sistema debe seguir las reglas de la DIAN, incluyendo estructuras XML y validaciones. Se revisará con ejemplos reales. |
+| Fuente | Lineamientos DIAN / Normativa UBL 2.1 |
+| Estímulo | Recepción o validación de un documento electrónico con estructura definida por la DIAN. |
+| Artefacto | Módulo de validación XML/UBL del sistema. |
+| Entorno | Operación normal durante la validación de documentos enviados por las empresas. |
+| Respuesta | El sistema valida correctamente la estructura, campos obligatorios y reglas técnicas definidas por la DIAN. |
+| Medición | El 100% de los documentos deben pasar validaciones estructurales antes de enviarse o registrarse como válidos. |
 <br>
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio| Mejorar la supervisión del sistema para facilitar la toma de decisiones, detección de fallos y control operativo, permitiendo a los responsables reaccionar a tiempo ante problemas o comportamientos inusuales.|
-|Atributo de calidad|Compatibilidad|
-|Requerimiento no funcional|Debe funcionar correctamente en los navegadores más usados: Chrome, Firefox, Edge y Safari.|
-|Fuente|Usuario final con diferentes navegadores|
-|Estimulo| El usuario accede al sistema desde uno de los navegadores mencionados.|
-|Artefacto|Interfaz web del sistema |
-|Entorno|Uso normal del sistema desde distintos navegadores actualizados|
-|Respuesta|  La interfaz y funcionalidades del sistema se cargan correctamente, sin errores visuales o funcionales en ninguno de los navegadores especificados.|
-|Medicion|100% de las funciones clave son accesibles y operativas en Chrome, Firefox, Edge y Safari; pruebas de compatibilidad superadas con herramientas como BrowserStack o pruebas manuales.|
+| Objetivo de negocio | Garantizar que el validador funcione correctamente para todos los usuarios sin importar el navegador utilizado. |
+| Atributo de calidad | Compatibilidad |
+| Requerimiento no funcional | Debe funcionar correctamente en los navegadores más usados: Chrome, Firefox, Edge y Safari. |
+| Fuente | Necesidades del usuario / buenas prácticas de desarrollo web. |
+| Estímulo | Un usuario accede al sistema desde distintos navegadores. |
+| Artefacto | Interfaz web del validador y componentes frontend. |
+| Entorno | Uso del sistema desde navegadores modernos en condiciones normales. |
+| Respuesta | La interfaz se visualiza correctamente y todas las funcionalidades operan sin errores en cada navegador. |
+| Medición | Debe funcionar con al menos el 98% de compatibilidad en Chrome, Firefox, Edge y Safari según pruebas de UX y QA. |
 
 > ## Confiabilidad de Desempeño
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio| Asegurar la trazabilidad completa de las operaciones importantes del sistema, permitiendo auditorías confiables, previniendo fraudes y garantizando la responsabilidad de los usuarios.|
-|Atributo de calidad|Confiabilidad de Desempeño|
-|Requerimiento no funcional|El sistema debe registrar acciones importantes como crear y recibir documentos. Estos registros deben activarse desde la primera versión y no deben poder editarse.|
-|Fuente|Auditor, administrador, o atacante que intenta ocultar o alterar un rastro de actividad|
-|Estimulo| Se crea, recibe o modifica un documento importante en el sistema.|
-|Artefacto|Sistema de registro de auditoría|
-|Entorno|Operación normal|
-|Respuesta| El sistema registra automáticamente la acción con fecha, hora, usuario y tipo de operación. El log no puede ser editado ni eliminado por usuarios comunes ni administradores.|
-|Medicion|100% de las acciones relevantes quedan registradas; los registros son inmutables y verificables; se validan mediante pruebas de integridad, revisión de archivos de log y ausencia de permisos de modificación.|
+| Objetivo de negocio | Garantizar trazabilidad completa de todas las validaciones y documentos procesados por el validador. |
+| Atributo de calidad | Confiabilidad de desempeño |
+| Requerimiento no funcional | El sistema debe registrar acciones importantes como crear, recibir y validar documentos. Estos registros deben activarse desde la primera versión y no deben poder editarse. |
+| Fuente | Necesidades del negocio / cumplimiento normativo DIAN. |
+| Estímulo | Se procesa un documento y se requiere consultar su historial. |
+| Artefacto | Módulo de auditoría del validador. |
+| Entorno | Operación normal del sistema. |
+| Respuesta | Se genera un registro inalterable y detallado de la acción realizada. |
+| Medición | 100% de las acciones clave deben registrarse y ser consultables. |
 <br>
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio| Garantizar una experiencia fluida y confiable para el usuario, reduciendo la espera en operaciones clave como emisión o validación de documentos, lo que mejora la eficiencia operativa y percepción del servicio.|
-|Atributo de calidad|Confiabilidad de Desempeño|
-|Requerimiento no funcional| El sistema debe responder en menos de 10 segundos en operaciones clave como emitir o validar. Esto se probará con simulaciones antes de entregar.|
-|Fuente|Usuario final que ejecuta procesos críticos|
-|Estimulo| El usuario emite o valida un documento a través del sistema.|
-|Artefacto|Módulo de emisión o validación de documentos|
-|Entorno|Operación normal|
-|Respuesta|  El sistema responde a la acción (emisión o validación) en menos de 10 segundos, devolviendo confirmación o resultado sin error.|
-|Medicion|El 100% de las operaciones clave completan en menos de 10 segundos durante pruebas de carga o simulación, con métricas recolectadas por herramientas de rendimiento|
+| Objetivo de negocio | Ofrecer una experiencia eficiente durante la validación de documentos XML. |
+| Atributo de calidad | Confiabilidad de desempeño |
+| Requerimiento no funcional | El sistema debe responder en menos de 10 segundos en operaciones clave como validar un documento XML. |
+| Fuente | Requisito de usuario / buenas prácticas de rendimiento. |
+| Estímulo | El usuario solicita validar un documento. |
+| Artefacto | Motor de validación y API del validador. |
+| Entorno | Carga moderada, operación normal. |
+| Respuesta | El sistema devuelve el resultado (aceptado/rechazado) en menos de 10 segundos. |
+| Medición | 95% de las validaciones deben completarse en ≤10 segundos. |
 <br>
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio|Mantener la continuidad operativa del sistema ante fallos externos como caídas del servicio DIAN, evitando pérdidas de tiempo, datos o frustración del usuario.|
-|Atributo de calidad|Confiabilidad de Desempeño|
-|Requerimiento no funcional|Si algo falla (como la DIAN), el sistema debe intentar de nuevo automáticamente. Esto se probará desconectando el servicio.|
-|Fuente|Servicio externo (DIAN) cae o se vuelve temporalmente inaccesible|
-|Estimulo| El sistema intenta conectarse a la DIAN para validar o enviar un documento, pero no recibe respuesta o hay error de conexión.|
-|Artefacto|Módulo de conexión con servicios externos|
-|Entorno|Operación normal con fallo externo simulado|
-|Respuesta|El sistema detecta la falla e intenta nuevamente enviar o validar el documento automáticamente después de un tiempo configurable, sin requerir intervención del usuario.|
-|Medicion|100% de los intentos fallidos son reintentados automáticamente al menos 3 veces; se validará en pruebas desconectando la DIAN y observando la reintentos y registro en logs.|
+| Objetivo de negocio | Mantener continuidad operativa al comunicarse con la DIAN. |
+| Atributo de calidad | Confiabilidad de desempeño |
+| Requerimiento no funcional | Si algo falla (como la DIAN), el sistema debe intentar de nuevo automáticamente. |
+| Fuente | Necesidades operativas frente a caídas de servicios externos. |
+| Estímulo | Error al enviar un XML a la DIAN. |
+| Artefacto | Módulo de comunicación con la DIAN. |
+| Entorno | Fallo temporal del servicio externo. |
+| Respuesta | El sistema reintenta automáticamente según la política definida. |
+| Medición | Debe realizar al menos 3 reintentos automáticos con intervalos configurados. |
 <br>
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio| Garantizar la continuidad operativa incluso cuando un servicio externo (como la DIAN) no esté disponible, evitando pérdida de datos, interrupciones en el flujo de trabajo o retrasos para el cliente.|
-|Atributo de calidad|Confiabilidad de Desempeño|
-|Requerimiento no funcional| Debe haber un plan B cuando un servicio externo no funcione, como almacenar los documentos y enviarlos luego.|
-|Fuente|Servicio externo|
-|Estimulo| El sistema intenta enviar o validar un documento, pero no puede conectarse con el servicio externo|
-|Artefacto|Módulo de comunicación con servicios externos|
-|Entorno|Operación normal, con fallo temporal en servicio externo|
-|Respuesta| El sistema guarda el documento en una cola o almacenamiento temporal seguro y reintenta el envío automáticamente cuando el servicio vuelva a estar disponible.|
-|Medicion| 100% de los documentos no enviados quedan almacenados; se reintentan hasta que se confirme recepción; validado mediante simulación de fallo en pruebas funcionales y revisión de logs.|
+| Objetivo de negocio | Evitar pérdida de documentos durante fallos externos. |
+| Atributo de calidad | Confiabilidad de desempeño |
+| Requerimiento no funcional | Debe haber un plan B cuando un servicio externo no funcione, como almacenar los documentos y enviarlos después. |
+| Fuente | Necesidad de continuidad operativa. |
+| Estímulo | Caída total de los servicios de la DIAN. |
+| Artefacto | Sistema de cola y almacenamiento temporal. |
+| Entorno | Falta de conexión o indisponibilidad de la DIAN. |
+| Respuesta | El documento se almacena temporalmente y se envía automáticamente cuando vuelva el servicio. |
+| Medición | 0 documentos perdidos durante fallos externos; 100% enviados cuando el servicio se restablece. |
+
 <br>
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio| Asegurar un control total del ciclo de vida de cada documento, desde su creación hasta su validación, permitiendo auditorías precisas, cumplimiento normativo y confianza en los procesos del sistema.|
-|Atributo de calidad|Confiabilidad de Desempeño|
-|Requerimiento no funcional| Trazabilidad documental: Desde la creación hasta la validación, cada documento debe dejar un registro. Se hará automáticamente.|
-|Fuente|Auditor interno, supervisor o entidad reguladora|
-|Estimulo|Se solicita el historial de acciones realizadas sobre un documento|
-|Artefacto|Sistema de gestión de documentos y módulo de registro de eventos |
-|Entorno|Operación normal del sistema|
-|Respuesta|  Cada acción relevante sobre el documento genera automáticamente un registro con fecha, hora, usuario, tipo de acción y estado del documento, el cual es accesible para revisión sin alteraciones.|
-|Medicion|100% de los documentos cuentan con trazabilidad completa desde la creación hasta la validación; validado mediante revisión de registros por documento y pruebas de integridad de logs.|
+| Objetivo de negocio | Asegurar la trazabilidad de cada factura o documento desde su recepción hasta su validación. |
+| Atributo de calidad | Confiabilidad de desempeño |
+| Requerimiento no funcional | Desde la creación hasta la validación, cada documento debe dejar un registro automático. |
+| Fuente | Normativa DIAN / necesidades de auditoría. |
+| Estímulo | Solicitud de ver historial completo del documento. |
+| Artefacto | Registro de auditoría y estados del documento. |
+| Entorno | Operación normal. |
+| Respuesta | Se muestra el historial completo del documento con fechas y eventos. |
+| Medición | 100% de los eventos deben quedar documentados. |
 <br>
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio| Evitar interrupciones del proceso de facturación o gestión documental cuando la DIAN no esté disponible, asegurando que los documentos sean generados y conservados hasta que puedan enviarse, cumpliendo los plazos legales y operativos.|
-|Atributo de calidad|Confiabilidad de Desempeño|
-|Requerimiento no funcional|Continuidad operativa: Si la DIAN no responde, el sistema debe guardar los documentos y enviarlos cuando vuelva el servicio.|
-|Fuente|Servicio externo (DIAN) inactivo o no disponible|
-|Estimulo| El sistema intenta enviar o validar un documento, pero recibe error de conexión o timeout.|
-|Artefacto|Sistema de envío y validación de documentos, cola de envío temporal|
-|Entorno|Operación normal, con falla temporal del servicio externo|
-|Respuesta|  El sistema guarda automáticamente los documentos en un área segura de espera (buffer o cola) y monitorea la disponibilidad del servicio DIAN para reanudar el envío tan pronto como se restablezca.|
-|Medicion| 100% de los documentos que no pueden enviarse por falla externa quedan almacenados; se reenvían automáticamente en cuanto el servicio se restablezca; validado mediante simulación de falla y observación de reenvío correcto.|
+| Objetivo de negocio | Mantener el flujo de validación sin interrupciones aunque la DIAN esté caída. |
+| Atributo de calidad | Confiabilidad de desempeño |
+| Requerimiento no funcional | Si la DIAN no responde, el sistema debe guardar los documentos y enviarlos automáticamente cuando vuelva el servicio. |
+| Fuente | Necesidades operativas del validador. |
+| Estímulo | Timeout o error de conexión con la DIAN. |
+| Artefacto | Cola de envío y almacenamiento resiliente. |
+| Entorno | Indisponibilidad temporal de la DIAN. |
+| Respuesta | El documento permanece en cola hasta que el servicio se reestablezca. |
+| Medición | 100% de los documentos deben enviarse exitosamente una vez restablecido el servicio. |
+
 
 > ## Escalabilidad
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio| Permitir el crecimiento progresivo del sistema en cantidad de usuarios y volumen de documentos sin reestructuraciones críticas, asegurando sostenibilidad a largo plazo y facilidad de adaptación.|
-|Atributo de calidad|Escalabilidad|
-|Requerimiento no funcional| Escalabilidad técnica: La arquitectura debe permitir crecer si hay más usuarios o documentos. Esto se demostrará con una explicación o simulación sencilla.Mantenibilidad.|
-|Fuente|Incremento de usuarios, volumen de datos o nuevas funcionalidades requeridas|
-|Estimulo| Se aumenta la cantidad de usuarios concurrentes o de documentos procesados, o se requiere modificar componentes sin afectar el resto del sistema.|
-|Artefacto|Arquitectura del sistema|
-|Entorno|Despliegue en producción con carga creciente o durante
-mantenimiento|
-|Respuesta|  El sistema soporta el aumento mediante escalado horizontal o modular |
-|Medicion| La arquitectura se puede explicar o simular mostrando cómo se añaden recursos (servidores, nodos, módulos) sin necesidad de rediseñar el sistema. La modificación de un componente no impacta negativamente a los demás. Validado por revisión técnica o prueba de carga moderada.|
+| Objetivo de negocio | Garantizar que el validador pueda manejar un aumento en la cantidad de documentos o empresas sin perder rendimiento. |
+| Atributo de calidad | Escalabilidad |
+| Requerimiento no funcional | La arquitectura debe permitir crecer si hay más usuarios o documentos. Esto se demostrará con una explicación o simulación sencilla. |
+| Fuente | Necesidad operativa del proyecto. |
+| Estímulo | Incremento en volumen de validaciones simultáneas. |
+| Artefacto | Arquitectura del validador y módulos de procesamiento. |
+| Entorno | Carga alta o crecimiento progresivo del sistema. |
+| Respuesta | El sistema mantiene estabilidad y permite añadir capacidad sin rediseños completos. |
+| Medición | El sistema debe soportar al menos un 50% más de carga sin fallas ni tiempos excesivos. |
 <br>
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio| Facilitar la evolución del sistema a largo plazo, permitiendo actualizaciones, correcciones o mejoras sin afectar funcionalidades no relacionadas, reduciendo errores y tiempos de mantenimiento.|
-|Atributo de calidad|Escalabilidad|
-|Requerimiento no funcional| Mantenibilidad: El sistema debe estar dividido por partes (módulos) y con buena organización. Esto permite actualizar sin romper otras partes.|
-|Fuente| Equipo de desarrollo o mantenimiento|
-|Estimulo| Se necesita modificar o actualizar una funcionalidad|
-|Artefacto|Arquitectura lógica del sistema |
-|Entorno|Fase de mantenimiento, actualización o mejora del sistema en
-producción o desarrollo|
-|Respuesta| El sistema permite aplicar cambios localizados en módulos específicos sin que otras partes del sistema se vean afectadas, gracias a una arquitectura desacoplada y bien estructurada.|
-|Medicion|Las actualizaciones se aplican solo en el módulo afectado; no se reportan errores colaterales en pruebas de regresión; validado mediante revisión de arquitectura, análisis de dependencias y control de versiones.|
+| Objetivo de negocio | Facilitar actualizaciones y correcciones sin afectar todo el sistema. |
+| Atributo de calidad | Escalabilidad |
+| Requerimiento no funcional | El sistema debe estar dividido por partes (módulos) con buena organización, permitiendo actualizar sin romper otras partes. |
+| Fuente | Buenas prácticas de desarrollo. |
+| Estímulo | Cambio o actualización en un módulo del validador. |
+| Artefacto | Estructura de carpetas, componentes y módulos internos. |
+| Entorno | Proceso de mantenimiento o mejora. |
+| Respuesta | El cambio se integra sin afectar otros módulos. |
+| Medición | 90% de modificaciones deben hacerse sin romper funcionalidades existentes. |
 <br>
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio|  Tener un control completo y ordenado del historial de cambios en el código y documentos, permitiendo revertir errores, revisar modificaciones y facilitar el trabajo colaborativo y la auditoría técnica.|
-|Atributo de calidad|Escalabilidad|
-|Requerimiento no funcional| Documentación clara: El proyecto debe tener manuales simples para usuarios y programadores. Se entregará en PDF o Markdown.|
-|Fuente|Servicio externo (DIAN) cae o se vuelve temporalmente inaccesible|
-|Estimulo|El sistema intenta conectarse a la DIAN para validar o enviar un documento, pero no recibe respuesta o hay error de conexión.|
-|Artefacto|Módulo de conexión con servicios externos|
-|Entorno|Operación normal con fallo externo simulado|
-|Respuesta| El sistema detecta la falla e intenta nuevamente enviar o validar el documento automáticamente después de un tiempo configurable, sin requerir intervención del usuario.|
-|Medicion| 100% de los intentos fallidos son reintentados automáticamente al menos 3 veces; se validará en pruebas desconectando la DIAN y observando la reintentos y registro en logs.|
+| Objetivo de negocio | Asegurar que tanto usuarios como desarrolladores entiendan el funcionamiento del validador. |
+| Atributo de calidad | Escalabilidad |
+| Requerimiento no funcional | El proyecto debe tener manuales simples para usuarios y programadores, entregados en PDF o Markdown. |
+| Fuente | Requisito académico y operativo. |
+| Estímulo | Un usuario o programador requiere entender el sistema. |
+| Artefacto | Manual de usuario y documentación técnica. |
+| Entorno | Uso normal y procesos de aprendizaje. |
+| Respuesta | La documentación explica claramente cómo utilizar o modificar el sistema. |
+| Medición | 100% de las funciones principales deben estar documentadas. |
 <br>
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio| Facilitar la evolución del sistema a largo plazo, permitiendo actualizaciones, correcciones o mejoras sin afectar funcionalidades no relacionadas, reduciendo errores y tiempos de mantenimiento.|
-|Atributo de calidad|Escalabilidad|
-|Requerimiento no funcional| Control de versiones: El código y documentos deben tener historial de cambios usando una herramienta como Git. Se entregará el repositorio|
-|Fuente|Equipo de desarrollo, auditor técnico o líder de proyecto|
-|Estimulo| Se solicita verificar los cambios realizados en una funcionalidad o documento específico.|
-|Artefacto|Repositorio de código fuente y documentación técnica  |
-|Entorno|Durante el desarrollo, pruebas, mantenimiento o entrega final del
-proyecto|
-|Respuesta|  El sistema tiene un repositorio que registra cada cambio con autor, fecha y descripción. Los cambios pueden revertirse, compararse o auditarse fácilmente desde la herramienta.|
-|Medicion|  100% del código y documentos están bajo control de versiones; se puede revisar el historial completo desde el repositorio entregado; validado por revisión directa del repositorio y evidencias de commits bien documentados.|
+| Objetivo de negocio | Mantener un historial confiable y ordenado del proyecto. |
+| Atributo de calidad | Escalabilidad |
+| Requerimiento no funcional | El código y documentos deben tener historial de cambios usando Git. Se entregará el repositorio. |
+| Fuente | Metodologías de desarrollo y control académico. |
+| Estímulo | Un cambio en el código o documentación. |
+| Artefacto | Repositorio Git del validador. |
+| Entorno | Proceso de desarrollo y mantenimiento. |
+| Respuesta | Los cambios quedan registrados y pueden retrocederse si es necesario. |
+| Medición | 100% de los cambios deben tener commits con mensajes descriptivos. |
+
 <br>
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio| Facilitar la detección, análisis y corrección de fallas técnicas mediante el registro automático de errores del sistema desde el inicio del desarrollo.|
-|Atributo de calidad|Escalabilidad|
-|Requerimiento no funcional| Registro de errores:Los errores deben guardarse automáticamente para poder revisarlos. Se implementará desde el inicio.|
-|Fuente|Sistema en ejecución, usuario que causa un error, o componente interno que falla|
-|Estimulo|Ocurre un error en tiempo de ejecución|
-|Artefacto|Sistema de registro de errores|
-|Entorno|Durante cualquier operación normal o anómala del sistema|
-|Respuesta| El sistema guarda automáticamente información detallada del error ocurrido: mensaje, fecha, módulo afectado y trazabilidad técnica, sin requerir intervención del usuario.|
-|Medicion| 100% de los errores detectados quedan registrados; se valida que los logs incluyan detalles técnicos suficientes para diagnosticar el problema; verificado con pruebas controladas e inspección del archivo o visor de logs.|
+| Objetivo de negocio | Identificar fallas rápidamente para mejorar el sistema. |
+| Atributo de calidad | Escalabilidad |
+| Requerimiento no funcional | Los errores deben guardarse automáticamente para su revisión, desde el inicio del proyecto. |
+| Fuente | Necesidad de depuración y mantenimiento. |
+| Estímulo | Ocurre un error durante la validación o procesamiento. |
+| Artefacto | Mecanismo de logging del validador. |
+| Entorno | Operación normal o fallas inesperadas. |
+| Respuesta | El error se registra con detalle. |
+| Medición | 100% de los errores deben quedar registrados. |
+
 <br>
 
 |Elemento|Descripcion|
 |--------|-----------|
-|Objetivo de negocio| Permitir el análisis de problemas o comportamientos anómalos del sistema mediante el registro automático de eventos importantes, facilitando la detección de fallas y la mejora continua del sistema.|
-|Atributo de calidad|Escalabilidad|
-|Requerimiento no funcional| Se deben guardar eventos importantes del sistema para poder analizarlos en caso de problema. Se usará alguna herramienta básica.|
-|Fuente|Administrador del sistema, desarrollador o auditor técnico|
-|Estimulo|Ocurre una falla, error o comportamiento inesperado en el sistema|
-|Artefacto|Módulo de registro de eventos (logs) y herramienta de análisis|
-|Entorno|Operación normal del sistema en producción|
-|Respuesta| El sistema registra automáticamente los eventos clave (errores, validaciones, accesos, operaciones críticas) en un archivo o visor, permitiendo su análisis posterior para diagnóstico y corrección.|
-|Medicion| 100% de los eventos importantes quedan registrados; los archivos de log están accesibles para revisión; se valida que los eventos incluyan información útil (fecha, tipo, módulo afectado) y se pueda revisar con una herramienta básica (como tail, notepad, consola o visor de logs).|
+| Objetivo de negocio | Facilitar análisis y diagnóstico del comportamiento del sistema. |
+| Atributo de calidad | Escalabilidad |
+| Requerimiento no funcional | Se deben guardar eventos importantes del sistema para analizarlos en caso de problema. Se usará una herramienta básica de registro. |
+| Fuente | Necesidades operativas del sistema. |
+| Estímulo | Se ejecuta una operación relevante (validación, firma, almacenamiento, etc.). |
+| Artefacto | Sistema de auditoría y eventos. |
+| Entorno | Operación normal y situaciones de error. |
+| Respuesta | El evento se guarda con fecha, hora y detalle. |
+| Medición | El 100% de los eventos críticos deben estar registrados. |
+
 
 > ## Facilidad de uso
 
-|Elemento|Descripcion|
-|--------|-----------|
-|Objetivo de negocio| Procurar que los usuarios (empresas, administradores y operadores) puedan interactuar con la aplicación web de forma intuitiva y eficiente, reduciendo errores operativos y facilitando el aprendizaje del uso del sistema, especialmente en procesos relacionados con la simulación de envío y validación de documentos electrónicos hacia la DIAN.|
-|Atributo de calidad|Usabilidad |
-|Requerimiento no funcional| La interfaz del sistema debe ser intuitiva y fácil de navegar, permitiendo que un usuario sin conocimiento técnico previo pueda realizar las operaciones principales (registro, inicio de sesión, consulta de estados de los documentos electrónicos simulados) sin requerir capacitación especializada.|
-|Fuente|Usuarios finales, analista de experiencia de usuario (UX), administrador del sistema.|
-|Estimulo|Un usuario accede por primera vez a la aplicación para utilizar las funciones básicas del simulador (registro, autenticación, consulta de estado de los documentos electrónicos simulados).|
-|Artefacto|Interfaz web del sistema, formularios de usuario, menús, vistas principales, guías o ayudas contextuales.|
-|Entorno|Operación normal del sistema en producción|
-|Respuesta|   El usuario puede navegar intuitivamente por las opciones del sistema, comprender fácilmente los pasos necesarios para cada operación, completar formularios sin confusión y finalizar tareas sin necesidad de soporte técnico adicional. El sistema debe mostrar mensajes claros, validaciones comprensibles y retroalimentación inmediata ante errores o acciones exitosas.|
-|Medicion|  El 90% de los textos, botones y acciones deben ser comprensibles sin documentación adicional. También, el sistema debe incluir mensajes de error y éxito claros, visibles y específicos para cada acción realizada.|
+| Elemento | Descripción |
+|----------|-------------|
+| **Atributo de Calidad** | Facilidad de Uso |
+| **Requerimiento No Funcional** | La interfaz del sistema debe ser intuitiva y fácil de navegar, permitiendo que un usuario sin conocimiento técnico previo pueda realizar las operaciones principales (registro, inicio de sesión, consulta de estados de los documentos electrónicos simulados) sin requerir capacitación especializada. |
+| **Escenario de Calidad** | Navegación intuitiva para usuarios nuevos. |
+| **Objetivo de Negocio** | Reducir la necesidad de soporte técnico y facilitar la adopción del sistema por parte de nuevos usuarios. |
+| **Contexto Inicial** | Un usuario accede al sistema por primera vez desde un navegador. |
+| **Estímulo** | El usuario intenta completar las funciones principales sin instrucciones. |
+| **Respuesta del Sistema** | La interfaz guía al usuario con botones claros, formularios simples y mensajes comprensibles. |
+| **Medidas de Aceptación** | El usuario puede completar tareas esenciales en menos de 3 minutos y sin más de 4 clics por flujo. |
+
