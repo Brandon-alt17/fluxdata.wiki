@@ -6,12 +6,12 @@
 ***
 
 ## Diagrama de Despliegue 
-<img width="880" height="850" alt="Diagrama de despliegue" src="https://github.com/user-attachments/assets/d6f5cfd9-6973-46ae-959c-4147e0a535f1" />
+<img width="800" height="800" alt="Diagrama de despliegue" src="https://github.com/user-attachments/assets/d6f5cfd9-6973-46ae-959c-4147e0a535f1" />
 
 ***
 
 ## Diagrama de Implementación 
-<img width="1600" height="800" alt="Diagrama de implementacion drawio (1)" src="https://github.com/user-attachments/assets/89ad907d-6e41-4312-a920-3369e6ab17f6" />
+<img width="1000" height="600" alt="Diagrama de implementacion drawio (1)" src="https://github.com/user-attachments/assets/89ad907d-6e41-4312-a920-3369e6ab17f6" />
 
 ***
 
