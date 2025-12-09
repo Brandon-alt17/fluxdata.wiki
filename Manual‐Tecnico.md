@@ -86,20 +86,19 @@ Gestiona empresas, supervisa validaciones, revisa auditorías, configura paráme
 * Carga del archivo
 * Validación en tiempo real
 * Resultado + informe
-
-1. Gestión de Empresas
+2. Gestión de Empresas
 * Crear empresa
 * Editar empresa
 * Inactivar empresa
-
-1. Auditoría del Sistema
+3. Auditoría del Sistema
 * Eventos de validación
 * Errores
 * Actividad de usuarios
-
-1. Reportes
+5. Reportes
 * Estadísticas
 * Exportaciones
+
+
 
 # Modelo Lógico de Datos
 
@@ -131,7 +130,7 @@ Gestiona empresas, supervisa validaciones, revisa auditorías, configura paráme
   * Rechazado (lista de errores)
 * Guarda historial y auditoría.
 
-## 1. Generación de Informe de Validación
+## 2. Generación de Informe de Validación
 * Toma errores detectados.
 * Construye PDF:
   * Datos del documento
@@ -141,24 +140,24 @@ Gestiona empresas, supervisa validaciones, revisa auditorías, configura paráme
 * Permite descarga.
 
 # Vista de Despliegue 
-## 1. Servidor Backend 
+## 3. Servidor Backend 
 * Lógica de validación XML
 * Gestión de usuarios y empresas
 * Auditoría
 * Reportes
 
-## 1. Base de Datos
+## 4. Base de Datos
 ### Almacena:
 * XML cargados
 * Resultados
 * Auditorías
 * Configuraciones
 
-## 1. Cliente Web
+## 5. Cliente Web
 
 Empresas y administradores acceden desde navegador.
 
-## 1. Sin conexión a DIAN
+## 6. Sin conexión a DIAN
 
 El sistema NO se conecta a la DIAN.
 
