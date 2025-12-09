@@ -10,7 +10,7 @@ En este contexto, presentamos un proyecto detallado que abarca desde el alcance 
 
 # Alcance del Producto
 
-**Cumplimiento normativo garantizado:**  
+**Cumplimiento normativo:**  
 Asegura que las facturas electrónicas y demás documentos cumplan con los estándares técnicos y legales exigidos por la DIAN (como el formato XML UBL 2.1).
 
 **Automatización del proceso de facturación:**  
