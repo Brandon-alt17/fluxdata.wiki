@@ -11,7 +11,7 @@
 ***
 
 ## Diagrama de Implementación 
-<img width="1200" height="750" alt="Diagrama de implementacion drawio (1)" src="https://github.com/user-attachments/assets/89ad907d-6e41-4312-a920-3369e6ab17f6" />
+<img width="1200" height="700" alt="Diagrama de implementacion drawio (1)" src="https://github.com/user-attachments/assets/89ad907d-6e41-4312-a920-3369e6ab17f6" />
 
 ***
 
