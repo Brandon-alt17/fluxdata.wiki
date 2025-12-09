@@ -30,18 +30,16 @@ Garantizar que los documentos XML electrónicos cumplan con las normas técnicas
 * Cada documento mantiene trazabilidad completa: carga → validación → resultado.
 
 # Tecnologías Utilizadas
-* Frontend: HTML, CSS, JavaScript
-* Backend: (PHP o Node según tu proyecto, puedes reemplazarlo)
-* Base de datos: PostgreSQL
-* Firma digital: Validación de XML firmado XAdES/UBL
-* Reportes: PDF y Excel
+* Frontend: React, Tailwind, JavaScript.
+* Backend: NodeJs, JavaScript.
+* Base de datos: PostgreSQL 
 
 # Actores del Sistema
 ## Empresa emisora
-Carga XML, consulta resultados, descarga reportes, revisa errores.
+Carga XML, consulta resultados, revisa reportes, revisa errores.
 
 ## Administrador
-Gestiona empresas, supervisa validaciones, revisa auditorías, configura parámetros.
+Gestiona empresas, supervisa validaciones, revisa auditorías.
 
 # Requisitos Funcionales
 ## Gestión de usuarios y empresas
