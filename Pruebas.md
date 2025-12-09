@@ -176,9 +176,7 @@ Debe identificar nodos sin importar el prefijo.
 
 **Entrada:**
 Factura válida pero sin <UUID>.
-
 **Resultado esperado:**
-
 Backend calcula un CUFE simulado.
 
 ### 4.6 Escenario: XML con errores de estructura
