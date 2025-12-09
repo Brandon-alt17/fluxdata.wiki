@@ -137,3 +137,4 @@ Este sistema tiene como propósito:
 * Detectar errores técnicos
 
 No reemplaza a un proveedor tecnológico ni a la DIAN.
+
