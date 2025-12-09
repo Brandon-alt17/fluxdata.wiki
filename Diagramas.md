@@ -11,12 +11,12 @@
 ***
 
 ## Diagrama de Implementación 
-<img width="1000" height="600" alt="Diagrama de implementacion drawio (1)" src="https://github.com/user-attachments/assets/89ad907d-6e41-4312-a920-3369e6ab17f6" />
+<img width="1200" height="800" alt="Diagrama de implementacion drawio (1)" src="https://github.com/user-attachments/assets/89ad907d-6e41-4312-a920-3369e6ab17f6" />
 
 ***
 
 ## Diagrama de Secuencia 
-<img width="1211" height="720" alt="Diagrama de secuencia" src="https://github.com/user-attachments/assets/50cb4f8a-94d7-4074-8866-beae75ecb6df" />
+<img width="1011" height="620" alt="Diagrama de secuencia" src="https://github.com/user-attachments/assets/50cb4f8a-94d7-4074-8866-beae75ecb6df" />
 
 ***
 
@@ -26,9 +26,9 @@
 ***
 
 ## Diagrama de Navegación del Sistema
-<img width="2087" height="389" alt="Diagrama navegacion del sistema drawio" src="https://github.com/user-attachments/assets/c5202e32-cdcc-4347-9152-f901c4e02413" />
+<img width="1587" height="389" alt="Diagrama navegacion del sistema drawio" src="https://github.com/user-attachments/assets/c5202e32-cdcc-4347-9152-f901c4e02413" />
 
 ***
 
 ## Diagrama de Distribución
-<img width="580" height="4300" alt="Diagrama de distribución" src="https://github.com/user-attachments/assets/9f14f91e-0805-40ef-b443-5d717fb1370c" />
+<img width="550" height="3300" alt="Diagrama de distribución" src="https://github.com/user-attachments/assets/9f14f91e-0805-40ef-b443-5d717fb1370c" />
