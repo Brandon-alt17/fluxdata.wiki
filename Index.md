@@ -84,10 +84,11 @@ El sistema realizará:
 ***
 
 # Objetivos del Negocio
-> Objetivo principal
+### Objetivo principal
+
 Diseñar e implementar una aplicación web que simule un validador de facturas electrónicas, asegurando cumplimiento de estructura, reglas de negocio, firma digital y CUFE, previo al envío a la DIAN.
 
-> Objetivos específicos
+### Objetivos específicos
 * Recibir documentos XML mediante API o carga manual.
 * Validar estructura y contenido según lineamientos DIAN.
 * Aplicar firma digital simulada.
@@ -114,15 +115,15 @@ Diseñar e implementar una aplicación web que simule un validador de facturas e
 ***
 
 # Restricciones
-> Legales
+### Legales
 * Uso obligatorio de XML UBL 2.1.
 * Validación de numeración autorizada DIAN.
 * Conservación de documentos (simulada).
-> Técnicas
+### Técnicas
 * Requiere certificado digital (.pfx / .pem / .key).
 * Conexión estable a internet.
 * Cambios normativos pueden afectar la operación.
-> Operativas
+### Operativas
 * Dependencia de certificados digitales y especificaciones DIAN.
 
 
