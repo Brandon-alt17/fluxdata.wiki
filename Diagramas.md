@@ -1,17 +1,17 @@
 # Diagramas
 
 ## Diagrama Entidad Relación
-<img width="2202" height="1766" alt="Diagrama Entidad Relación" src="https://github.com/user-attachments/assets/7a251e81-902f-496a-833d-426456ee6f5e" />
+<img width="1000" height="1000" alt="Diagrama Entidad Relación" src="https://github.com/user-attachments/assets/7a251e81-902f-496a-833d-426456ee6f5e" />
 
 ***
 
 ## Diagrama de Despliegue 
-<img width="1280" height="1420" alt="Diagrama de despliegue" src="https://github.com/user-attachments/assets/d6f5cfd9-6973-46ae-959c-4147e0a535f1" />
+<img width="880" height="850" alt="Diagrama de despliegue" src="https://github.com/user-attachments/assets/d6f5cfd9-6973-46ae-959c-4147e0a535f1" />
 
 ***
 
 ## Diagrama de Implementación 
-<img width="3600" height="1330" alt="Diagrama de implementacion drawio (1)" src="https://github.com/user-attachments/assets/89ad907d-6e41-4312-a920-3369e6ab17f6" />
+<img width="1600" height="800" alt="Diagrama de implementacion drawio (1)" src="https://github.com/user-attachments/assets/89ad907d-6e41-4312-a920-3369e6ab17f6" />
 
 ***
 
