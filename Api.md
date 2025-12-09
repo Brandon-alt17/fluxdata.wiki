@@ -20,9 +20,10 @@ Consecuencia: Las llamadas desde el frontend deben realizarse en contexto de ses
 ***
 
 ## 3. Endpoints del módulo XML (lista y propósito)
-### 3.1 POST /api/dashboard-xml/upload
+## 3.1 POST /api/dashboard-xml/upload
 
-**Propósito:** Recibe un archivo XML (multipart/form-data), lo parsea, valida, extrae metadatos, calcula CUFE si es posible, guarda un registro en BD (Documentos_XML y tablas relacionadas) y devuelve el objeto documento creado junto a un mensaje.
+### Propósito: 
+Recibe un archivo XML (multipart/form-data), lo parsea, valida, extrae metadatos, calcula CUFE si es posible, guarda un registro en BD (Documentos_XML y tablas relacionadas) y devuelve el objeto documento creado junto a un mensaje.
 
 ### Entrada esperada:
 
@@ -75,9 +76,11 @@ Consecuencia: Las llamadas desde el frontend deben realizarse en contexto de ses
 
 ## 3.2 GET /api/dashboard-xml/data
 
-**Propósito**: Devuelve un resumen de los documentos recientes, estadísticas y conteos por tipo para el usuario autenticado.
+### Propósito: 
+Devuelve un resumen de los documentos recientes, estadísticas y conteos por tipo para el usuario autenticado.
 
-**Entrada:** Ninguna (solo cookie de sesión).
+### Entrada:
+Ninguna (solo cookie de sesión).
 
 ### Salida esperada:
 
@@ -98,9 +101,11 @@ Consecuencia: Las llamadas desde el frontend deben realizarse en contexto de ses
 
 ## 3.3 GET /api/dashboard-xml/historial
 
-**Propósito:** Devuelve el historial completo (o paginado según implementación) de validaciones/documentos del usuario.
+### Propósito:
+Devuelve el historial completo (o paginado según implementación) de validaciones/documentos del usuario.
 
-**Salida:** Lista de documentos con Producto_Factura, Usuarios, Clientes. En la implementación actual se ajustan iva como número en el mapeo de producto.
+### Salida:
+Lista de documentos con Producto_Factura, Usuarios, Clientes. En la implementación actual se ajustan iva como número en el mapeo de producto.
 
 **Errores:** 401, 500.
 
@@ -108,9 +113,11 @@ Consecuencia: Las llamadas desde el frontend deben realizarse en contexto de ses
 
 ## 3.4 GET /api/dashboard-xml/ver-xml/:id
 
-**Propósito:** Entregar el XML original asociado a un registro (descarga o vista).
+### Propósito:
+Entregar el XML original asociado a un registro (descarga o vista).
 
-**Parámetros:** :id = id_documento (numérico)
+### Parámetros: 
+:id = id_documento (numérico)
 
 ### Salida:
 
