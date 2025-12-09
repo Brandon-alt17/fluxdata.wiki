@@ -1,167 +1,112 @@
- # Requisitos funcionales 
-1.Inicio de Sesión: Los usuarios pueden iniciar sesión con su nombre de usuario y contraseña.
+ # Requisitos Funcionales
+1. Inicio de Sesión: Los usuarios pueden iniciar sesión con su nombre de usuario y contraseña.
+1. Validación de Credenciales: El sistema valida el nombre de usuario y la contraseña ingresados.
+1. Bloqueo de cuenta: Después de 7 intentos fallidos de inicio de sesión, la cuenta se bloquea temporalmente.
+1. Autenticación de Dos Factores: Opción en ajustes para habilitar la autenticación de dos factores.
+1. Verificación de Correo Electrónico: Los usuarios deben verificar su correo electrónico al registrarse.
+1. Control de Acceso: Los usuarios tienen acceso a diferentes funciones según su rol.
+1. Formato de contraseña: La contraseña debe cumplir con criterios de complejidad (mayúsculas, minúsculas, números, caracteres especiales).
+1. Captcha: Implementación de un CAPTCHA para prevenir accesos automatizados.
+1. Registro de Actividades: El sistema registra las actividades de inicio de sesión y cierre de sesión.
+1. Acceso Móvil: Los usuarios pueden iniciar sesión desde dispositivos móviles (Android 8.0 Oreo en adelante).
+1. Página de Olvido de Contraseña: Página dedicada para recuperar la contraseña.
+1. Visualización de contraseña: Opción para mostrar u ocultar la contraseña ingresada.
+1. Política de Privacidad: Información sobre cómo se manejan los datos de inicio de sesión.
+1. Acceso a Términos y Condiciones: Opción para leer y aceptar los términos durante el registro.
+1. Redirección Post-Login: Redirección al dashboard después de iniciar sesión.
+1. Registro de Empresas: Registro de empresas con nombre, NIT, dirección fiscal, contacto y contraseña segura.
+1. Control de Accesos (Roles): Roles de administrador y usuario/empresa.
+1. Base de Datos Centralizada: Base de datos segura, escalable e integrada al sistema de facturación.
+1. Recordatorio de contraseñas débiles: Aviso y sugerencia de cambio cuando no cumplen requisitos.
+1. Protección contra ataques de replay: Medidas para evitar reutilización de tokens robados.
+1. Auditoría de cambios de contraseña: Registro de cambios de contraseña por seguridad.
+1. Hacer contraseña: Contraseñas mínimo de 8 caracteres con combinaciones seguras.
+1. Cerrar sesión por inactividad: Cierre automático tras 15 minutos sin uso.
+1. Cierre de sesión manual: Opción visible para cerrar sesión manualmente.
+1. Acceso desde móviles: Permitir acceso al aplicativo web desde dispositivos móviles.
+1. Exportación de Facturas: Posibilidad de exportar facturas en PDF o XML.
+1. Respaldo Automático: Mecanismos automáticos de respaldo de base de datos.
+1. Historial de notificaciones: Mostrar notificaciones pasadas.
+1. Mensaje de bienvenida: Mensaje personalizado con el nombre del usuario.
+1. Barra de búsqueda de facturas: Buscar facturas por número de forma instantánea.
+1. Fecha y hora de validación: Mostrar fecha/hora exacta de validación o rechazo de la factura.
+1. Historial de envíos: Detallar fecha, destinatario y respuesta de la autoridad tributaria.
+1. Validación de datos de factura: Validar campos obligatorios antes de emitir una factura.
+1. Envío automático al cliente: Envío automático de factura PDF/XML al correo del cliente.
+1. Almacenamiento por 20 años: Guardar facturas emitidas por mínimo 20 años.
+1. Historial de facturas: Búsquedas por fecha, cliente, rango de fechas.
+1. CUFE en la factura: Cada factura incluye CUFE generado según DIAN.
+1. Generación de Factura Electrónica: Validación con formato DIAN UBL 2.1, incluyendo firma, QR, etc.
+1. Notas Crédito/Débito: Validación de notas crédito y débito asociadas a facturas UBL DIAN.
+1. ApplicationResponse: Validar acuses de recibo de documentos electrónicos.
+1. AttachedDocument: Validar documentos electrónicos de eventos: acuse, aceptación, rechazo.
+1. Estados DIAN: Mostrar estados DIAN (aceptado, rechazado, proceso) y sus eventos.
+1. Firma Digital: Firmar electrónicamente documentos con certificados válidos.
+1. Código QR en Factura PDF: Incluir QR para consultar validez en DIAN.
+1. Consulta de documentos: Consultar, visualizar y descargar XML/PDF de facturas/notas.
+1. Almacenamiento de XML recibidos: Guardarlos mínimo 5 años para consulta.
+1. Gestión del adquirente: Registrar y mostrar respuestas del adquirente (acepta/rechaza).
+1. Múltiples empresas: Gestionar varias empresas emisoras en la plataforma.
+1. Reportes consolidados: Agrupados por empresa, período, tipo de documento.
+1. Eventos electrónicos: Registrar notificaciones de recepción, aceptación, rechazo, etc.
+1. Numeración secuencial: Controlar numeración sin saltos ni duplicados.
+1. Recepción de facturas: Recibir facturas electrónicas de terceros.
+1. Reportes detallados: Facturas emitidas, canceladas y recibidas.
+1. Integración con ERP: Sincronizar información con sistemas ERP.
+1. Soporte notas crédito/débito: Emisión de notas asociadas a facturas previas.
+1. Botón historial de acciones: Detalles de emisión, corrección o cancelación de facturas.
+1. Rangos de numeración DIAN: Configurar rangos autorizados por tipo y punto de emisión.
+1. Solicitud de cancelación: Enviar y monitorear solicitudes de cancelación ante la DIAN.
+1. Gestión automática de firmas: Automatizar firmas electrónicas para validez legal.
+1. Búsqueda avanzada: Buscar por fecha, rango de fechas o cliente.
+1. Área de alertas: Mostrar alertas sobre pendientes, errores o comunicaciones DIAN.
+1. Resumen numérico: Resumen del total de facturas enviadas y recibidas.
+1. Alertas técnicas: Notificaciones de fallos técnicos (conexión DIAN, XML, firma, servidor).
+1. Estadísticas clave: Total facturado, facturas emitidas, pendientes, etc.
+1. Generación XML estándar: Generar factura en XML según autoridad local.
+1. Firma digital en XML: Incluir firma digital para integridad y autenticidad.
+1. Notificación de estado: Notificar estados de factura (pendiente, validada, rechazada).
+1. Visualización/Descarga: Permitir ver o descargar facturas validadas almacenadas.
+1. Desbloqueo manual: El administrador puede desbloquear cuentas bloqueadas.
 
-2.Validación de Credenciales: El sistema valida el nombre de usuario y la contraseña ingresados.
-
-3.Bloqueo de cuenta: Después de 7 intentos fallidos de inicio de sesión, la cuenta se bloquea temporalmente.                        
-
-4.Autenticación de Dos Factores: Opción en ajustes para habilitar la autenticación de dos factores.
-
-5.Verificación de Correo Electrónico: Los usuarios deben verificar su correo electrónico al registrarse.
-
-6.Control de Acceso: Los usuarios tienen acceso a diferentes funciones según su rol.
-
-7.Formato de contraseña: La contraseña debe cumplir con criterios de complejidad (mayúsculas, minúsculas, números, caracteres especiales).
-	
-8.Captcha: Implementación de un CAPTCHA para prevenir accesos automatizados.
-
-9.Registro de Actividades: El sistema registra las actividades de inicio de sesión y cierre de sesión.
-
-10.Acceso Móvil: Los usuarios pueden iniciar sesión desde dispositivos móviles (Sistemas operativos Android desde Android 8.0 Oreo en adelante).
-
-11.Página de Olvido de Contraseña: Una página dedicada para que los usuarios puedan recuperar su contraseña.
-
-12.Visualización de contraseña: Opción para mostrar u ocultar la contraseña ingresada.
-
-13.Política de Privacidad: Información sobre cómo se manejan los datos de inicio de sesión.
-
-14.Acceso a Términos y Condiciones: Opción para leer y aceptar los términos de servicio durante el registro.
-
-15.Redirección Post-Login: Los usuarios son redirigidos a su página de inicio o dashboard después de iniciar sesión.
-
-16.Registro de Empresas: Debe permitir el registro de empresas con información detallada como nombre de la empresa, NIT, dirección fiscal, datos de contacto y contraseña segura (validando que se que exija una longitud mínima (ej. 8 caracteres, combinación de mayúsculas, minúsculas, números y caracteres especiales.).
-
-17.Control de Accesos:Se implementarán los roles de administrador y usuario/ empresa.
-
-18.Base de Datos Centralizada: El sistema debe contar con una base de datos segura y escalable que almacene la información de empresas, preparadas para integrarse posteriormente con el sistema de facturación electrónica.
-
-19.Recordatorio de contraseñas débiles: Avisar a los usuarios cuando su contraseña no cumple con los requisitos de seguridad y sugerirles que la cambien (validando que se que exija una longitud mínima (ej. 8 caracteres), combinación de mayúsculas, minúsculas, números y caracteres especiales.)..
-
-20.Protección contra ataques de replay: Implementar medidas para evitar que los atacantes reutilicen tokens de autenticación robados.
-
-21.Auditoría de cambios de contraseña: Registrar todos los cambios de contraseña realizados por los usuarios para fines de seguridad.
-
-22.Hacer contraseña: Permitir a los usuarios iniciar sesión utilizando una contraseña de al menos 8 caracteres, que incluyan letras mayúsculas, minúsculas, números y símbolos especiales (puntuación, símbolos matemáticos o lógicos, operadores lógicos, delimitadores o agrupadores y símbolos de moneda ).
-
-23.Cerrar sesión inactividad:cerrar la sesión automáticamente después de 15 minutos de inactividad.
-
-24.Permitir cierre de sesión manual: Permite al usuario cerrar sesión de forma manual a través de una opción visible en la interfaz, que termine la sesión activa en el servidor.
-
-25.Permitir el acceso al aplicativo web desde dispositivos móviles.
-
-26.Posibilidad de exportar la factura en formato PDF o XML.
-
-27.Implementar mecanismos de respaldo automático de la base de datos para evitar pérdida de información.
-
-28.Mostrar un historial de notificaciones pasadas para que los usuarios puedan consultar eventos anteriores o recordatorios.
-
-29.Mostrar un mensaje de bienvenida personalizado que incluya el nombre del usuario.
-
-30.Implementar una barra de búsqueda en la página de historial de facturas para localizar facturas de forma instantánea por medio del número de la factura.
-
-31.Incluir un campo visible donde se muestre la fecha y hora exacta en que la factura fue validada o rechazada por la autoridad fiscal.
-
-32.Incluir un historial detallado de los envíos de facturas electrónicas, con la fecha de envío, destinatario y respuesta de la autoridad tributaria.
-
-33.Validación de Datos: El sistema debe validar que todos los campos obligatorios de una factura estén completos y sean correctos antes de su emisión.
-
-34.Envío de Factura al Cliente: El sistema debe enviar automáticamente una copia de la factura en formato PDF y XML al cliente por correo electrónico.
-
-35.Almacenamiento de Facturas Emitidas: El sistema debe almacenar todas las facturas emitidas por un período mínimo de 20 años para cumplir con la normativa local.
-36.Historial de Facturas: El sistema debe ofrecer una vista detallada del historial de facturas, permitiendo búsquedas por fecha, cliente, rango de fechas.
-37.Cada factura deberá contener el CUFE (Código Único de Factura Electrónica) generado a partir de los datos clave de la factura según lo exige la DIAN.
-
-38.Generación de Factura Electrónica de Venta: El sistema debe permitir la validación de facturas electrónicas cumpliendo con el formato estándar de la DIAN (UBL 2.1), incluyendo todos los campos requeridos como CUFE, firma digital, QR, entre otros.
-
-39.Emisión de Notas Crédito y Débito Electrónicas: El sistema debe permitir la validación de notas crédito y débito asociadas a facturas previamente emitidas, siguiendo el estándar UBL de la DIAN.
-
-40.Generación de ApplicationResponse: El sistema debe validar acuses de recibo de documentos electrónicos por parte del adquirente.
-
-41.Generación de AttachedDocument: El sistema debe validar el documento electrónico de respuesta que contenga eventos como acuse de recibo de mercancía, aceptación expresa, aceptación tácita o rechazo de la factura.
-
-42.Gestión de Estados de Documentos: El sistema debe mostrar el estado de validación por parte de la DIAN (aceptado, rechazado, en proceso) y registrar los eventos relacionados.
-
-43.Firma Digital: El sistema debe firmar electrónicamente los documentos usando certificados digitales válidos.
-
-44.Código QR en Factura PDF: El sistema debe incluir en el PDF de la factura un código QR que permita consultar su validez en la DIAN.
-
-45.Consulta de documentos electrónicos: El sistema debe permitir a los usuarios consultar y visualizar facturas y notas generadas, descargarlas en XML y PDF, y verificar su estado.
-
-46.Almacenamiento de documentos electrónicos: El sistema debe almacenar los XML recibidos por el tiempo mínimo requerido (por ejemplo, 5 años), permitiendo su consulta.
-
-47.Gestión de respuestas del adquirente: El sistema debe registrar y mostrar las respuestas del adquirente cuando se acepta o rechaza una factura.
-
-48.Soporte de múltiples empresas: El sistema debe permitir la gestión de múltiples empresas emisoras dentro de la plataforma del intermediario.
-
-49.Generación de reportes consolidados: El sistema debe permitir generar reportes agrupados por empresa, período, tipo de documento, etc.
-
-50.Gestión de eventos electrónicos: El sistema debe permitir el registro y notificación de eventos como recepción de mercancía, aceptación/rechazo de factura, entre otros.
-
-51.Control de secuencia de numeración: El sistema debe asegurar que las facturas sigan una numeración secuencial sin saltos ni duplicados.
-
-52.Recepción de Facturas: El sistema debe permitir la recepción de facturas electrónicas emitidas   por terceros.
-
-53.Generación de Reportes: El sistema debe permitir la generación de reportes detallados sobre las facturas emitidas, canceladas y recibidas.
-
-54.Integración con ERP: El sistema debe poder integrarse con sistemas de gestión empresarial (ERP) para la sincronización de información.
-
-55.Soporte para Notas de Crédito y Débito: El sistema debe permitir la emisión de notas de crédito y débito asociadas a facturas previas.
-
-56.Incluir un botón dentro de la barra de tareas que permita acceder al historial de acciones relacionadas con la facturación, como emisión, cancelación o corrección de facturas, con detalles de fecha y hora.
-
-57.El sistema debe permitir configurar los rangos de numeración autorizados por la DIAN, asociados a cada tipo de factura y punto de emisión.
-
-58.El sistema debe permitir a la empresa emisora enviar una solicitud de cancelación a la DIAN para facturas ya validadas, y hacer seguimiento del estado de esa solicitud.
-
-59.Gestionar automáticamente las firmas electrónicas para la validez legal de las facturas.
-
-60.Permitir la búsqueda avanzada de facturas por criterios como fecha, rango de fechas o cliente.
-
-61.Mostrar un área donde el usuario pueda ver alertas o mensajes sobre facturas pendientes, errores de envío o comunicaciones de la DIAN.
-
-62.Mostrar un resumen numérico del total de facturas enviadas y recibidas por la DIAN.
-
-63.Incluir un sistema de alertas para problemas técnicos, para notificar al usuario sobre cualquier problema técnico que impida el envío de facturas en tiempo real (Fallo de conexión con la DIAN, error en el XML, problemas con la firma digital, servidor caído o fuera de servicio, fallas en la base de datos o interrupciones en el servicio de autenticación).
-
-64.Mostrar estadísticas clave, como el total facturado en el mes, el número de facturas emitidas, y el número de facturas pendientes.
-
-65.Generación de Factura Electrónica en Formato XML: El sistema debe generar la factura en formato XML siguiendo el estándar definido por la autoridad fiscal local.
-
-66.Firma Digital: El sistema debe incluir una firma digital en cada factura para garantizar su autenticidad e integridad (si es viable).
-
-67.Notificación de Estado de Factura: El sistema debe notificar a los usuarios sobre el estado de las facturas (pendiente, validada, rechazada, etc.).
-
-68.El sistema intermediario debe permitir la visualización o descarga de facturas validadas previamente, siempre que estas hayan sido almacenadas como respaldo por el sistema.
-
-69.El administrador puede desbloquear manualmente una cuenta bloqueada.
 
 ---
 
-# Requisitos de la interfaz externa o complementario
+# Requisitos de la Interfaz Externa o Complementario
 
-###  Requisitos de la interfaz de usuarios
+### Requisitos de la Interfaz de Usuario
+Diseño responsive
+El sistema debe verse correctamente en dispositivos móviles, tablets y computadores.
+ Debe adaptarse a distintas resoluciones de pantalla para garantizar una experiencia uniforme al usuario final.
+Cumplimiento con WCAG
+La interfaz debe ser accesible siguiendo las pautas WCAG, incluyendo:
+* Contrastes adecuados
+* Etiquetas claras
+* Navegación accesible
 
-* Diseño responsive: El sistema debe verse bien en celular, tablet y computadora. Se probará con distintas resoluciones.
+ Este cumplimiento se verificará mediante herramientas online de validación.
 
-* Modo claro/oscuro: Debe ofrecer un botón para cambiar entre modo claro y oscuro en la interfaz.
 
-* Cumplimiento con WCAG: La interfaz debe ser accesible, con buen contraste y etiquetas claras. Se revisará con herramientas online.
-
-### Requisitos de la interfaz de hardware
-
+### Requisitos de la Interfaz de Hardware
 No aplican
 
-### Requisitos de la interfaz de software
+El sistema no requiere hardware especializado, por lo que no se establecen requisitos específicos en esta categoría.
 
-* Interoperabilidad establecida: El sistema debe poder integrarse exclusivamente con sistemas ERP, desde los cuales se recibirán los documentos electrónicos en formato XML mediante una API.
 
-* Estandarización de información: Uso obligatorio del formato UBL 2.1 definido por la DIAN.
+#  Requisitos de la Interfaz de Software
+### Recepción estructurada de XML
+El sistema debe permitir que las empresas emisoras carguen manualmente los documentos electrónicos en formato XML a través de una interfaz del sistema.
+El validador no genera XML; únicamente recibe los archivos cargados por el usuario, los procesa y los valida conforme a los estándares de la DIAN.
+### Estandarización de información (UBL 2.1 - DIAN)
+Los XML recibidos deben estar obligatoriamente formateados bajo el estándar UBL 2.1 definido por la DIAN, asegurando uniformidad y compatibilidad.
+### Robustez del modelo de validación
+El sistema debe aplicar validaciones sintácticas y técnicas al XML cargado por la empresa, verificando su estructura, campos obligatorios y formato según los estándares de la DIAN.
+Una vez realizadas las validaciones, el sistema debe devolver el resultado (aprobado o con errores) a la empresa emisora, sin realizar ningún envío a la DIAN.
 
-* Robustez del modelo de validación: Validaciones previas a enviar XML a la DIAN para reducir rechazos.
+# Requisitos de la Interfaz de Comunicación
+### Uso de HTTPS
+Toda comunicación del sistema debe realizarse mediante el protocolo seguro HTTPS, garantizando la protección de los datos transmitidos y evitando intercepción no autorizada.
 
-### Requisitos de la interfaz de comunicación
-
-* Uso de HTTPS: El sistema debe utilizar protocolos seguros (HTTPS) para proteger la información transmitida.
 
 ---
 
