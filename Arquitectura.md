@@ -251,7 +251,6 @@ Se decidió normalizar los nombres de nodos para evitar fallos por prefijos en X
 
 ### Limitaciones inherentes:
 
-* El sistema no valida contra XSD oficial (aunque podría adicionarse).
 * El cálculo de CUFE es una simulación interna, no oficial.
 * Se utiliza almacenamiento local para XML (no S3).
 * No existe cola de procesamiento ni sistema de tareas asíncronas.
