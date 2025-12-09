@@ -144,9 +144,11 @@ Factura UBL 2.1 con todos los campos obligatorios.
 * El documento se almacena en base de datos.
 * El frontend muestra el estado “Aceptado”.
 
+
 ### 4.2 Escenario: Subir Nota Crédito válida
 
 El comportamiento esperado es igual al anterior, pero el tipo de documento cambia a Nota Crédito, identificada por el nodo raíz.
+
 
 ### 4.3 Escenario: Subir XML con AttachedDocument
 
@@ -162,6 +164,7 @@ Archivo con estructura:
 * Se decodifica CDATA o base64.
 * Se procesa nuevamente dicho XML.
 
+
 ### 4.4 Escenario: XML con namespaces variables
 
 **Entrada:**
@@ -172,6 +175,7 @@ Factura con prefijos personalizados.
 Sistema debe normalizar namespaces.
 Debe identificar nodos sin importar el prefijo.
 
+
 ### 4.5 Escenario: XML sin CUFE
 
 **Entrada:**
@@ -180,6 +184,7 @@ Factura válida pero sin <UUID>.
 **Resultado esperado:**
 
 Backend calcula un CUFE simulado.
+
 
 ### 4.6 Escenario: XML con errores de estructura
 
@@ -191,6 +196,7 @@ Nodos incompletos o ausentes (ej. sin <AccountingSupplierParty>).
 * Estado del documento marcado como “Rechazado”.
 * Error reportado correctamente.
 
+
 ### 4.7 Escenario: Archivo no XML enviado
 
 **Entrada:**
@@ -200,6 +206,7 @@ Archivo PDF o PNG.
 
 Backend responde con error 400.
 No se procesa nada.
+
 
 ### 4.8 Escenario: Fallo de autenticación
 
@@ -211,22 +218,40 @@ Petición sin cookie JWT.
 * Backend responde 403 o mensaje de "sesión inválida".
 * Frontend redirige a login.
 
+
 ***
 
 ## 5. Casos de Prueba (tablas)
 
 ### 5.1 Pruebas de Backend
 
-IDCasoEntradaResultado esperadoBE-01Subida correctaXML válido200 + JSON con documentoBE-02XML corruptoArchivo malformado400 error controladoBE-03No autenticadoSin JWT403BE-04XML con AttachedDocumentAD + Factura internaProcesamiento correctoBE-05No XMLPDF/ImagenError archivo inválido
+| ID    | Caso                     | Entrada            | Resultado esperado          |
+|-------|---------------------------|--------------------|------------------------------|
+| BE-01 | Subida correcta           | XML válido         | 200 + JSON con documento     |
+| BE-02 | XML corrupto              | Archivo malformado | 400 error controlado         |
+| BE-03 | No autenticado            | Sin JWT            | 403                          |
+| BE-04 | XML con AttachedDocument  | AD + Factura interna | Procesamiento correcto     |
+| BE-05 | No XML                    | PDF/Imagen         | Error archivo inválido       |
 
-5.2 Pruebas XML
+### 5.2 Pruebas XML
 
-IDCasoResultadoXML-01Sin CUFESe calcula CUFEXML-02Sin totalesDocumento RechazadoXML-03Sin emisorRechazadoXML-04Base64 internoDecodificación correctaXML-05Factura grandeProcesamiento bajo 500ms
+| ID      | Caso           | Resultado                  |
+|---------|----------------|----------------------------|
+| XML-01  | Sin CUFE       | Se calcula CUFE            |
+| XML-02  | Sin totales    | Documento Rechazado        |
+| XML-03  | Sin emisor     | Rechazado                  |
+| XML-04  | Base64 interno | Decodificación correcta    |
+| XML-05  | Factura grande | Procesamiento bajo 500ms   |
 
-5.3 Pruebas Frontend
+### 5.3 Pruebas Frontend
 
-IDCasoResultadoFE-01Login correctoAcceso al sistemaFE-02Login incorrectoMostrar erroresFE-03Subida de XMLMostrar resultadosFE-04HistorialListar documentosFE-05Ver XMLMostrar contenido almacenado
-
+| ID    | Caso            | Resultado                    |
+|-------|-----------------|------------------------------|
+| FE-01 | Login correcto  | Acceso al sistema            |
+| FE-02 | Login incorrecto| Mostrar errores              |
+| FE-03 | Subida de XML   | Mostrar resultados           |
+| FE-04 | Historial       | Listar documentos            |
+| FE-05 | Ver XML         | Mostrar contenido almacenado |
 
 ***
 
