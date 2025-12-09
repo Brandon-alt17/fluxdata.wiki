@@ -14,7 +14,7 @@ Validar que los documentos XML electrónicos cumplan con las normas técnicas y 
 * Permitir a las empresas cargar, visualizar y revisar sus documentos.
 * Detectar inconsistencias para reducir rechazos posteriores ante la DIAN.
 * Generar reportes y auditorías sobre las validaciones realizadas.
-* Permitir descargar el XML validado y el informe de errores.
+* Permitir visualizar el XML validado y el informe de errores.
 
 # Normas y Políticas
 * Se siguen lineamientos de la DIAN únicamente para validación técnica, NO para transmisión.
