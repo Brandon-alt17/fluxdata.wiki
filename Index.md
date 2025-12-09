@@ -1,157 +1,147 @@
 # Introducción
 
-En Colombia, la facturación electrónica se ha convertido en un requisito obligatorio para un gran número de empresas, impulsado por la necesidad de modernizar los procesos tributarios, aumentar la transparencia y reducir la evasión fiscal. La Dirección de Impuestos y Aduanas Nacionales (DIAN) ha establecido un marco normativo estricto que define los formatos, plazos y condiciones técnicas para la emisión y validación de estos documentos.
+En Colombia, la facturación electrónica es obligatoria para la mayoría de empresas, con el objetivo de modernizar los procesos tributarios, aumentar la transparencia y reducir la evasión fiscal. La DIAN establece lineamientos estrictos sobre el formato, validación y estructura de los documentos electrónicos.
+Implementar facturación electrónica implica contar con una solución tecnológica que garantice cumplimiento normativo y facilite la gestión de documentos. En este proyecto presentamos un sistema que actúa como validador, procesando documentos enviados por las empresas antes de ser remitidos a la DIAN, asegurando que cumplan las reglas técnicas y estructurales vigentes.
+Este documento describe el alcance, valor del producto, público objetivo y los actores involucrados en la operación de un validador de facturación electrónica.
 
-Implementar un sistema de facturación electrónica no solo garantiza el cumplimiento legal, sino que también optimiza la gestión financiera de las empresas, reduce costos operativos y mejora la eficiencia en los procesos de venta y contabilidad. Sin embargo, este proceso requiere una solución tecnológica robusta, capaz de integrarse con los sistemas empresariales existentes y adaptarse a los constantes cambios regulatorios.
 
-En este contexto, presentamos un proyecto detallado que abarca desde el alcance y valor del producto hasta las restricciones y actores involucrados, con el fin de proporcionar una guía clara y completa para la adopción exitosa de la facturación electrónica en Colombia.
-
----
+***
 
 # Alcance del Producto
 
-**Cumplimiento normativo:**  
-Asegura que las facturas electrónicas y demás documentos cumplan con los estándares técnicos y legales exigidos por la DIAN (como el formato XML UBL 2.1).
+### Cumplimiento normativo garantizado:
+Valida que las facturas electrónicas y documentos enviados cumplan con los estándares técnicos exigidos por la DIAN (XML UBL 2.1, reglas de negocio, esquemas XSD y validaciones semánticas).
 
-**Automatización del proceso de facturación:**  
-Permite la generación, firma electrónica y envío de documentos de manera automatizada, reduciendo errores y tiempos de procesamiento.
+### Automatización del proceso de validación:
+El sistema recibe documentos XML generados por la empresa y ejecuta validaciones automáticas antes de permitir su envío hacia la DIAN.
 
-**Enfoque especializado en el sector secundario:**  
-Ofrece una solución optimizada para industrias manufactureras e industriales, atendiendo necesidades particulares del sector.
+### Enfoque especializado en el sector secundario:
+Optimizado para empresas industriales o manufactureras que requieren control estricto sobre la integridad de sus documentos.
 
-**Cobertura sectorial restringida:**  
-En esta fase, el sistema está orientado solo a empresas del sector secundario.
+### Cobertura sectorial restringida:
+Aplicable exclusivamente a empresas del sector secundario en esta fase.
 
-**Alcance geográfico nacional:**  
-Disponible únicamente para operaciones dentro del territorio colombiano.
+### Alcance geográfico nacional:
+Su operación se limita al territorio colombiano.
 
-**Soporte limitado de formatos:**  
-El sistema solo maneja y procesa documentos XML.
+### Soporte limitado de formatos:
+Se manejan únicamente documentos XML que sigan el estándar UBL 2.1.
 
-**Funciones NO contempladas:**  
-No incluye: facturación en contingencia, rechazo del adquirente, acuses de recibo, documentos exclusivos para recepción, documentos de exportación, anticipos, documentos soporte, notas internacionales, ítems con impuestos diferenciados, eventos posteriores, notificaciones automáticas, funciones de proveedor tecnológico, entre otros.  
-Solo se implementa el flujo básico: emisión → validación estructural → firma digital simulada → generación de CUFE → respuesta simulada DIAN.  
-El sistema actúa únicamente como intermediario; **no genera facturas**.
+### Funciones NO contempladas:
+No incluye: contingencias, rechazo del adquirente, eventos posteriores, documentos de exportación, anticipos, documentos soporte, notas internacionales, notificaciones, interoperabilidad con proveedores tecnológicos, ni validación de recepción.
+ Solo se implementa el flujo básico: recepción → validación estructural → validación de negocio → firma digital simulada → generación de CUFE → respuesta simulada DIAN.
+El sistema no actúa como intermediario y no genera facturas; únicamente valida las enviadas por la empresa.
 
----
+
+***
 
 # Valor del Producto
+El sistema permite asegurar que los XML enviados por las empresas sean válidos antes de enviarlos a la DIAN, evitando rechazos, reprocesos y sanciones.
+ Aumenta la trazabilidad y reduce errores en la elaboración de facturas electrónicas, ofreciendo reportes y control sobre el estado de cada documento.
 
-El sistema de facturación electrónica agiliza los procesos de venta, reduce errores manuales, garantiza cumplimiento tributario y minimiza costos operativos (papel, archivo físico, envíos).  
-Además, mejora la trazabilidad, evita sanciones y permite una gestión financiera eficiente mediante reportes automatizados.
-
----
+***
 
 # Público Objetivo
+### Pequeñas y medianas empresas (PyMEs)
+Que generen facturas electrónicas y requieran asegurar que sus documentos cumplan la norma.
 
-**Pequeñas y medianas empresas (PyMEs):**  
-Que necesiten cumplir normativas y posean un ERP.
+### Contadores y asesores fiscales
+Que necesitan verificar la validez técnica de las facturas de sus clientes.
 
-**Contadores y asesores fiscales:**  
-Que gestionen facturación electrónica de clientes.
+### Sector económico: secundario
+Enfocado en empresas industriales que requieren control interno y validación previa antes del envío a la DIAN.
 
-**Sector económico: Terciario (comercio y servicios):**  
-Requiere soluciones simples, automatizadas y económicas para cumplir normativamente sin procesos complejos.
-
----
+***
 
 # Uso Previsto
+El sistema está diseñado para empresas emisoras que elaboran sus facturas electrónicas mediante un ERP o mediante carga manual de XML.
+ Permite:
+* Validación estructural y de reglas de negocio
+* Firma digital simulada
+* Generación de CUFE
+* Gestión de XML, ApplicationResponse y PDF
 
-El sistema está diseñado exclusivamente para empresas emisoras que cuenten con un ERP.  
-Su propósito es facilitar:
+El sistema permite carga manual o automática, y está orientado al sector secundario.
+ No contempla la operación de empresas sin capacidad de generar XML.
 
-- Emisión de documentos electrónicos  
-- Firma digital  
-- Validación ante DIAN  
-- Gestión de XML, ApplicationResponse y PDF
-
-La interacción es completamente automática mediante **API**, sin uso manual.  
-Dirigido al sector terciario (comercio y servicios).  
-No contempla operación para usuarios sin ERP.
-
----
+***
 
 # Descripción General
+FluxData será una aplicación web que simula el funcionamiento de un validador de documentos electrónicos previo al envío a la DIAN.
 
-FluxData será una aplicación web que simula un intermediario tecnológico autorizado por la DIAN.  
-Se integrará con ERPs mediante una API para recibir documentos XML UBL 2.1.
+El sistema trabaja con XML UBL 2.1 generados por la empresa y no interviene en la creación de la factura, únicamente en su validación.
 
 El sistema realizará:
+* Validación estructural con XSD DIAN
+* Validación lógica y de reglas de negocio
+* Firma digital simulada
+* Generación de CUFE
+* ApplicationResponse de respuesta
+* Representación gráfica (PDF + QR)
+* Registro y trazabilidad
+* Panel administrativo de consulta
 
-- Validación estructural y lógica del XML  
-- Firma digital simulada  
-- Generación del CUFE  
-- Respuesta técnica mediante ApplicationResponse  
-- Representación gráfica (PDF + QR)  
-- Registro de eventos y trazabilidad  
-- Panel de administración para consultas y reportes
-
-Exclusivamente para empresas con ERP que generen XML en el formato requerido.
-
----
+***
 
 # Objetivos del Negocio
+> Objetivo principal
+Diseñar e implementar una aplicación web que simule un validador de facturas electrónicas, asegurando cumplimiento de estructura, reglas de negocio, firma digital y CUFE, previo al envío a la DIAN.
 
-## - Objetivo principal
-Diseñar e implementar una aplicación web que simule el funcionamiento de un intermediario tecnológico entre empresas emisoras (con ERP) y la DIAN.
+> Objetivos específicos
+* Recibir documentos XML mediante API o carga manual.
+* Validar estructura y contenido según lineamientos DIAN.
+* Aplicar firma digital simulada.
+* Generar CUFE.
+* Emitir ApplicationResponse simulando respuesta DIAN.
+* Permitir gestión, consulta y reportes de documentos validados.
 
-## - Objetivos específicos
-- Desarrollar una API REST para envío de XML.  
-- Integrar un mecanismo de firma digital.  
-- Validar estructura y contenido del XML según DIAN.  
-- Simular envío a la DIAN generando CUFE y estado.  
-- Crear un aplicativo web para recepción, validación y gestión de documentos XML.
-
----
 
 # Características del Producto
+* Aplicativo web cliente-servidor accesible vía navegador.
+* Recepción de documentos XML vía API o carga manual.
+* Validación estructural UBL + XSD.
+* Validación de reglas de negocio DIAN.
+* Firma digital simulada.
+* Comunicación simulada con DIAN.
+* Generación de ApplicationResponse.
+* Gestión de empresas, documentos y usuarios.
+* Visualización de XML y PDF.
+* Panel de reportes y estadísticas.
+* Autenticación por token.
+* Registro detallado de eventos.
 
-- Aplicativo web cliente-servidor accesible por navegador.  
-- Recepción de documentos XML enviados desde ERPs vía API REST.  
-- Validación estructural UBL + XSD DIAN.  
-- Generación automática del CUFE.  
-- Firma digital simulada.  
-- Comunicación simulada con DIAN.  
-- Generación automática de ApplicationResponse.  
-- Gestión de empresas, documentos, notas, estados y usuarios.  
-- Visualización de XML y PDF (con QR).  
-- Panel de reportes y estadísticas.  
-- Autenticación mediante token.  
-- Soporte para múltiples empresas emisoras.  
-- Registro detallado de eventos.
 
----
+***
 
 # Restricciones
+> Legales
+* Uso obligatorio de XML UBL 2.1.
+* Validación de numeración autorizada DIAN.
+* Conservación de documentos (simulada).
+> Técnicas
+* Requiere certificado digital (.pfx / .pem / .key).
+* Conexión estable a internet.
+* Cambios normativos pueden afectar la operación.
+> Operativas
+* Dependencia de certificados digitales y especificaciones DIAN.
 
-## - Legales
-- Formato obligatorio: XML UBL 2.1  
-- Rangos de numeración aprobados por DIAN  
-- Conservación de documentos (simulada según alcance formativo)
 
-## - Técnicas
-- Certificado digital requerido (.pfx / .pem / .key)  
-- Conectividad constante  
-- Cambios normativos pueden invalidar funciones
+***
 
-## - Operativas
-- Dependencia de certificados digitales y servicios DIAN
-
----
 
 # Involucrados
+### Administrador del sistema:
+Gestiona empresas, usuarios, documentos y validaciones.
 
-**Administrador del sistema:**  
-Gestiona configuración, empresas, documentos y validaciones.
+### Empresa emisora:
+Genera el XML y lo envía para validación.
 
-**Empresa emisora:**  
-Genera y envía XML desde su ERP.
+### Sistema ERP o generador de XML:
+Produce los documentos en formato UBL 2.1.
 
-**Sistema ERP:**  
-Produce los documentos estructurados y se integra mediante API.
+### DIAN (simulada):
+Responde validaciones técnicas simuladas.
 
-**DIAN (simulada):**  
-Valida y genera respuestas técnicas simuladas.
+### Desarrollador del sistema:
+Implementa y mantiene FluxData como validador.
 
-**Desarrollador del sistema:**  
-Diseña, programa, prueba e implementa FluxData y sus componentes.
