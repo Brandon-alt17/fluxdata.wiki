@@ -7,7 +7,7 @@ El sistema NO actúa como intermediario tecnológico, sino como validador previo
 # Objetivos del Sistema
 ## Objetivo General
 
-Garantizar que los documentos XML electrónicos cumplan con las normas técnicas y estructurales exigidas por la DIAN, antes de ser transmitidos.
+Validar que los documentos XML electrónicos cumplan con las normas técnicas y estructurales exigidas por la DIAN, antes de ser transmitidos.
 
 ## Objetivos Específicos
 * Validar estructura, sintaxis y reglas técnicas del XML.
