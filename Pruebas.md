@@ -346,6 +346,21 @@ Jest es el framework seleccionado para realizar pruebas unitarias y pruebas de c
 | XML-15 | XML con fecha futura | `IssueDate` > fecha actual | `validarDIAN()` genera advertencia: fecha futura |
 | XML-16 | AttachedDocument sin factura | Sin XML interno | **400**: “No se encontró la factura dentro del AttachedDocument” |
 
+### 5.3 Casos de prueba – Frontend (React + Jest + Testing Library)
+
+| ID | Caso de Prueba | Descripción | Resultado Esperado |
+|----|----------------|-------------|---------------------|
+| FE-01 | Login correcto | Usuario ingresa credenciales válidas | Redirige al Dashboard |
+| FE-02 | Login incorrecto | Usuario deja campos vacíos o inválidos | Muestra mensaje "Credenciales inválidas" |
+| FE-03 | Campos requeridos | Validación en formulario de login | Marca campos como requeridos |
+| FE-04 | Render de formulario | Verifica presencia de inputs y botón | Elementos visibles en pantalla |
+| FE-05 | Carga de XML | Usuario selecciona un archivo XML válido | Vista previa mostrada correctamente |
+| FE-06 | XML inválido | Archivo no es XML | Muestra mensaje "Formato no permitido" |
+| FE-07 | Botón deshabilitado | Sin archivo seleccionado | Botón de enviar deshabilitado |
+| FE-08 | Registro – contraseñas no coinciden | Validación en formulario | Mensaje "Las contraseñas no coinciden" |
+| FE-09 | Registro exitoso | Datos correctos en formulario | Muestra mensaje de éxito |
+| FE-10 | Navegación | Verifica rutas con react-router | Cambia de vista correctamente |
+
 
 ## 9. Conclusión
 
