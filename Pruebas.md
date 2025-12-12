@@ -2,7 +2,7 @@
 
 ## 1. Introducción
 
-El propósito de este documento es definir las estrategias, escenarios, casos de prueba y criterios de aceptación necesarios para asegurar el correcto funcionamiento del sistema FluxData, una plataforma destinada a la validación técnica de documentos XML UBL 2.1.
+El propósito de este documento es definir las estrategias, escenarios, casos de prueba y criterios de aceptación necesarios para evaluar el correcto funcionamiento del sistema FluxData, una plataforma destinada a la validación técnica de documentos XML UBL 2.1.
 
 Estas pruebas garantizan la calidad del sistema en términos de:
 
