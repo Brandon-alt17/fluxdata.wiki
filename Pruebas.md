@@ -18,41 +18,69 @@ El documento define pruebas manuales, pruebas automatizables y escenarios de val
 
 ## 2. Alcance de las Pruebas
 
-Las pruebas cubren los siguientes componentes del sistema:
+El alcance de las pruebas se definió según los componentes principales del sistema. Algunas áreas se evaluaron mediante pruebas unitarias y funcionales, mientras que otras se revisaron por medio del comportamiento general del sistema.
 
-### Frontend (React)
+Frontend (React)
 
-* Login y autenticación
-* Carga de archivo XML
-* Visualización de resultados
-* Navegación entre páginas
-* Dashboard e historial
+Se evaluaron las funcionalidades principales accesibles al usuario:
 
-### Backend (Node.js + Express)
+Login y autenticación
 
-* Endpoints internos
-* Validación de sesión
-* Procesamiento de archivos
-* Validación del XML
-* Conversión del XML a JSON
-* Persistencia en base de datos
+Validaciones de formularios
 
-### Base de Datos (Prisma)
+Carga de archivos XML
 
-* Inserción de documentos
-* Inserción de productos
-* Relación con usuarios
-* Registro de auditorías
+Visualización de resultados procesados
 
-### Validación XML UBL 2.1
+Navegación entre pantallas
 
-* Facturas
-* Notas crédito
-* Notas débito
-* AttachedDocument
-* XML corruptos o incorrectos
-* XML con estructura incompleta
+Historial de documentos
 
+Backend (Node.js + Express)
+
+Se verificó la lógica central del servidor:
+
+Validación de sesión
+
+Manejo de archivos enviados por el usuario
+
+Respuestas de los endpoints principales
+
+Validaciones iniciales del XML
+
+Comportamiento ante errores
+
+Nota: Las interacciones con la base de datos se evaluaron indirectamente a través de las respuestas de la API. No se realizaron pruebas unitarias directas sobre Prisma.
+
+Base de Datos (Prisma)
+
+Las verificaciones se realizaron mediante las operaciones del backend:
+
+Registro de documentos
+
+Registro de productos asociados
+
+Asociación con el usuario que realiza la carga
+
+No se ejecutaron pruebas aisladas del modelo ni del esquema.
+
+Validación XML UBL 2.1
+
+Los escenarios evaluados incluyeron:
+
+Validación de estructura XML
+
+Facturas
+
+Notas crédito
+
+Notas débito
+
+AttachedDocument
+
+XML incompletos o corruptos
+
+Casos especiales (por ejemplo: sin CUFE, sin totales o con Base64)
 ***
 
 ## 3. Tipos de Pruebas
