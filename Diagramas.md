@@ -247,3 +247,10 @@ Cómo se conectan entre ellos sin incluir detalles de implementaciones internas.
 
 <img width="959" height="752" alt="drawio (7)" src="https://github.com/user-attachments/assets/df63b89c-c311-4f78-8893-999565b4a2e2" />
 
+***
+
+# Diagrama de Arquitectura
+
+![Diagrama de Arquitectura (1)](https://github.com/user-attachments/assets/df122156-88c3-4c2e-942e-a01575156f2f)
+
+
