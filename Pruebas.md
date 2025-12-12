@@ -300,7 +300,7 @@ Para futuro:
 
 ***
 
-### 🛠️ Herramienta utilizada: Jest
+###  Herramienta utilizada: Jest
 
 Jest es el framework seleccionado para realizar pruebas unitarias y pruebas de componentes en React debido a:
 
@@ -311,7 +311,7 @@ Jest es el framework seleccionado para realizar pruebas unitarias y pruebas de c
 
 ---
 
-### 📌 Casos de Prueba Definidos
+###  Casos de Prueba Definidos
 
 #### **1. Validación de NIT (Debe tener 10 dígitos numéricos)**
 
@@ -362,7 +362,7 @@ test("permite mostrar/ocultar la contraseña", async () => {
 
 ---
 
-### 📄 Evidencia de ejecución (simulada)
+###  Evidencia de ejecución (simulada)
 
 ```text
 PASS  tests/RegisterForm.test.jsx
