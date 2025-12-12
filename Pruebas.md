@@ -383,7 +383,7 @@ Jest es el framework seleccionado para realizar pruebas unitarias y pruebas de c
 Durante el desarrollo y pruebas del sistema **FluxData**, se llevaron a cabo evaluaciones exhaustivas que incluyen:
 
 - Pruebas de **backend**, verificando la correcta gestión de usuarios, autenticación, subida de archivos y procesamiento de documentos XML.  
-- Pruebas de **XML**, asegurando la validez de campos críticos como CUFE/CUDE, totales, proveedor y cliente, incluyendo escenarios con documentos incompletos o malformados.  
+Pruebas de **XML**, verificando campos críticos como CUFE/CUDE, totales, proveedor y cliente, incluyendo escenarios con documentos incompletos o malformados.
 - Pruebas de **frontend**, comprobando la funcionalidad de login, subida de archivos, visualización de documentos y la interacción con el historial de facturas.  
 
 Estas pruebas permitieron identificar comportamientos esperados y errores potenciales, evaluando tanto escenarios positivos como negativos, así como la integración entre frontend, backend y base de datos.  
