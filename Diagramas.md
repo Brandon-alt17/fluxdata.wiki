@@ -62,7 +62,7 @@ Sirve para:
 * Planeación de escalabilidad
 
 ### ¿Cómo lo usamos en FluxData?
-En tu sistema FACTA este diagrama explica:
+En tu sistema Fluxdata este diagrama explica:
 
 Cómo se despliega el validador electrónico
 * Frontend (Fluxdata-Panel) en un servidor web (NGINX)
