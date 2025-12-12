@@ -56,7 +56,7 @@ Para ingresar al sistema:
 
 
 2.En la barra de búsqueda escribe FluxData o ingresa directamente al siguiente enlace:
- https://fluxdata-phi.vercel.app/inicio
+ https://fluxdata-ten.vercel.app/inicio
 
 <img width="1355" height="631" alt="image" src="https://github.com/user-attachments/assets/ab1afe37-0b6f-4002-b567-c82e808ea704" />
 
