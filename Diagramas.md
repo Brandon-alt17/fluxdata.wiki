@@ -1,7 +1,39 @@
 # Diagramas
 
 ## Diagrama Entidad Relación
-<img width="1000" height="1000" alt="Diagrama Entidad Relación" src="https://github.com/user-attachments/assets/7a251e81-902f-496a-833d-426456ee6f5e" />
+### ¿Qué tipo de diagrama es?
+Es un Diagrama Entidad–Relación (MER).
+
+Representa la estructura lógica de la base de datos: entidades, sus campos y cómo se relacionan.
+
+### ¿Para qué se usa el MER?
+El MER se usa para:
+* Diseñar la base de datos antes de crearla.
+* Entender el comportamiento del sistema a nivel de datos.
+* Definir relaciones y cardinalidades entre entidades.
+* Servir como guía para programadores y DBAs al construir las tablas.
+* Evitar errores en integridad, duplicidad, borrados incorrectos, etc.
+
+Es literal el “mapa” de tus datos.
+
+### ¿Cómo lo usamos dentro de tu aplicación FACTA?
+En tu sistema:
+* Empresa se usa para saber quién emite documentos.
+* Configuración Técnica se usa para firmar, enviar y validar con la DIAN.
+* Usuario permite controlar accesos y roles.
+* Documento representa facturas, notas débito/crédito, etc.
+* Item_Documento define los productos de cada factura.
+* Evento_DIAN almacena los eventos del RADIAN.
+* PDF guarda la ruta del PDF generado con el CUFE.
+* Trazabilidad guarda quién hizo qué acción y cuándo.
+
+El MER te ayuda a:
+* Construir correctamente los models en backend.
+* Definir las migraciones o scripts SQL.
+* Validar que todo tenga referencias correctas (FK).
+* Mantener ordenado y escalable el sistema.
+<img width="799" height="781" alt="drawio" src="https://github.com/user-attachments/assets/5c8b9054-18a7-4ea4-b556-229992c255ac" />
+
 
 ***
 
