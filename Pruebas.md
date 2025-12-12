@@ -361,7 +361,7 @@ Jest es el framework seleccionado para realizar pruebas unitarias y pruebas de c
 | FE-09 | Registro exitoso | Datos correctos en formulario | Muestra mensaje de éxito |
 | FE-10 | Navegación | Verifica rutas con react-router | Cambia de vista correctamente |
 
-### 5.3 Casos de prueba – Frontend (React + Jest + Testing Library)
+### 5.4 Casos de prueba – Frontend (React + Jest + Testing Library)
 
 | ID | Caso de Prueba | Descripción | Resultado Esperado |
 |----|----------------|-------------|---------------------|
@@ -378,18 +378,14 @@ Jest es el framework seleccionado para realizar pruebas unitarias y pruebas de c
 
 
 
-## 9. Conclusión
+### 9. Conclusión
 
-El sistema FluxData requiere una batería de pruebas amplia debido a:
+Durante el desarrollo y pruebas del sistema **FluxData**, se llevaron a cabo evaluaciones exhaustivas que incluyen:
 
-* La variedad de documentos UBL
-* La complejidad del procesamiento XML
-* La interacción entre frontend, backend y base de datos
+- Pruebas de **backend**, verificando la correcta gestión de usuarios, autenticación, subida de archivos y procesamiento de documentos XML.  
+- Pruebas de **XML**, asegurando la validez de campos críticos como CUFE/CUDE, totales, proveedor y cliente, incluyendo escenarios con documentos incompletos o malformados.  
+- Pruebas de **frontend**, comprobando la funcionalidad de login, subida de archivos, visualización de documentos y la interacción con el historial de facturas.  
 
-Este documento establece:
+Estas pruebas permitieron identificar comportamientos esperados y errores potenciales, evaluando tanto escenarios positivos como negativos, así como la integración entre frontend, backend y base de datos.  
 
-* Qué debe probarse
-* Cómo debe probarse
-* Qué resultados deben esperarse
-* Casos positivos y negativos
-* Pruebas de integración del sistema completo
+El análisis de los resultados obtenidos proporciona un registro detallado del desempeño del sistema frente a diferentes casos de uso y tipos de documentos electrónicos, sirviendo como referencia para futuras mejoras y mantenimiento del sistema.
