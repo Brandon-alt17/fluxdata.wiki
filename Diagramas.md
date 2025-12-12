@@ -184,9 +184,67 @@ En FluxData este diagrama se usa para:
 ***
 
 ## Diagrama de Navegación del Sistema
-<img width="1587" height="389" alt="Diagrama navegacion del sistema drawio" src="https://github.com/user-attachments/assets/c5202e32-cdcc-4347-9152-f901c4e02413" />
+### Tipo de diagrama
+
+Diagrama de Navegación del Sistema (System Navigation Diagram).
+
+Es un tipo de diagrama de UX/UI que muestra las pantallas principales de una aplicación y cómo el usuario se mueve entre ellas.
+
+### ¿Para qué sirve?
+En FluxData sirve para:
+* Mostrar la estructura del sistema desde el punto de vista del usuario.
+* Visualizar cómo se conectan las pantallas: Login → Dashboard → Validación → Reportes → Usuarios → Historial.
+* Asegurar que el equipo entienda el flujo real de uso.
+* Ayudar a nuevos desarrolladores o QA a ubicarse rápido en la plataforma.
+* Apoyar la creación del Manual de Usuario y los casos de prueba.
+
+### ¿Cómo se implementa o se usa en el proyecto FluxData?
+
+En FluxData se usa así:
+1. Lo colocamos en la wiki (sección Diagramas → Navegación del Sistema).
+2. Sirve como referencia visual para entender las rutas reales de la aplicación.
+3. Se utiliza para:
+  * Definir qué pantallas existen.
+  * Ver qué pantalla lleva a cuál.
+  * Revisar el flujo de validación del XML dentro del sistema.
+  * Diseñar el recorrido del usuario cuando interactúa con el sistema.
+
+4. Ayuda a coordinar:
+* Diseño UI/UX
+* Desarrollo Frontend
+* Pruebas funcionales
+
+5.Permite que cualquier integrante del proyecto entienda cómo navegar FluxData sin necesidad de ver el código.
+
+<img width="950" height="633" alt="drawio (6)" src="https://github.com/user-attachments/assets/f7a32e1b-211b-4bb4-8fb0-3b4a98faa4bf" />
+
 
 ***
 
 ## Diagrama de componentes 
+
+### 1. Qué tipo de diagrama es
+
+Es un Diagrama de Componentes (Component Diagram) de UML.
+
+Este diagrama muestra los módulos lógicos del sistema y cómo interactúan entre sí.
+
+### 2. Para qué sirve
+
+En FluxData sirve para:
+Mostrar cómo está dividido el sistema en componentes internos (frontend, backend, validadores, servicios, BD, etc.).
+Explicar la arquitectura técnica real del proyecto.
+Ayudar en documentación técnica, onboarding y pruebas.
+Mostrar qué partes del código son responsables de qué procesos.
+Servir como base para mantenimiento y escalabilidad.
+
+### 3. Cómo se usa / implementa en FluxData
+Lo usamos para dejar clara la organización del proyecto:
+Qué hace el frontend (React).
+Qué hace el backend (Express + servicios).
+Qué hace el validador XML.
+Qué componente maneja la base de datos.
+Cómo se conectan entre ellos sin incluir detalles de implementaciones internas.
+
+<img width="959" height="752" alt="drawio (7)" src="https://github.com/user-attachments/assets/df63b89c-c311-4f78-8893-999565b4a2e2" />
 
