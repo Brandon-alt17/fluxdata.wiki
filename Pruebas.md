@@ -311,70 +311,17 @@ Jest es el framework seleccionado para realizar pruebas unitarias y pruebas de c
 
 ---
 
-###  Casos de Prueba Definidos
+### 5.1.X Pruebas de Backend – Endpoint Login
 
-#### **1. Validación de NIT (Debe tener 10 dígitos numéricos)**
-
-```javascript
-test("muestra error si el NIT no tiene 10 dígitos", async () => {
-  await userEvent.type(screen.getByPlaceholderText("NIT"), "123");
-  await userEvent.click(screen.getByText("Registrarse"));
-
-  expect(
-    await screen.findByText("El NIT debe tener 10 dígitos numéricos")
-  ).toBeInTheDocument();
-});
-```
-
----
-
-#### **2. Avance a Step 2 cuando el pre-registro es exitoso**
-
-```javascript
-test("pasa al Step 2 cuando el pre-registro es exitoso", async () => {
-  fetch.mockResolvedValueOnce({
-    ok: true,
-    json: async () => ({ msg: "OK" }),
-  });
-
-  await userEvent.click(screen.getByText("Registrarse"));
-
-  expect(
-    await screen.findByText("Verificación de correo")
-  ).toBeInTheDocument();
-});
-```
-
----
-
-#### **3. Mostrar y ocultar contraseña**
-
-```javascript
-test("permite mostrar/ocultar la contraseña", async () => {
-  const inputPassword = screen.getByPlaceholderText("Contraseña");
-  const toggle = inputPassword.nextSibling;
-
-  await userEvent.click(toggle);
-
-  expect(inputPassword.type).toBe("text");
-});
-```
-
----
-
-###  Evidencia de ejecución (simulada)
-
-```text
-PASS  tests/RegisterForm.test.jsx
-✓ Validación de NIT
-✓ Campos obligatorios
-✓ Llamada exitosa al endpoint /pre-register
-✓ Cambio de Step 1 → Step 2
-✓ Mostrar/Ocultar contraseña
-
-Test Suites: 1 passed, 1 total
-Tests:       5 passed, 5 total
-```
+| ID | Caso | Entrada | Resultado esperado |
+|----|-------|---------|--------------------|
+| BE-LOGIN-01 | Falta email/usuario o contraseña | `{ emailOrName: "", password: "" }` | 400 + `{ error: "Usuario/email y password son requeridos" }` |
+| BE-LOGIN-02 | Login admin correcto | Credenciales iguales a env vars | 200 + JSON con datos admin + cookie `token` |
+| BE-LOGIN-03 | Usuario no existe | `{ emailOrName: "x", password: "x" }` | 401 + `{ error: "Credenciales inválidas" }` |
+| BE-LOGIN-04 | Usuario inactivo | usuario.estado = "inactivo" | 403 + `{ error: "Cuenta inactiva, contacte al administrador" }` |
+| BE-LOGIN-05 | Contraseña incorrecta | Password incorrecto | 401 + `{ error: "Credenciales inválidas" }` |
+| BE-LOGIN-06 | Login usuario válido | Usuario activo + contraseña correcta | 200 + JSON con datos usuario + cookie `token` |
+| BE-LOGIN-07 | Error inesperado | Prisma falla | 500 + `{ error: "Error interno en login" }` |
 
 ---
 
