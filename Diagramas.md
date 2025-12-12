@@ -97,10 +97,57 @@ Ayuda a configurar ambientes
 ***
 
 ## Diagrama de flujo
+### Tipo de diagrama
+Diagrama de Flujo (Flowchart)
 
+Es un diagrama usado para representar pasos secuenciales, decisiones y rutas alternativas dentro de un proceso.
+
+### ¿Para qué se usa un diagrama de flujo? (RESUMIDO)
+Un diagrama de flujo se usa para mostrar de forma visual y sencilla el paso a paso de un proceso.
+
+En FluxData sirve para:
+* Entender cómo se procesa un XML desde que el usuario lo sube.
+* Identificar decisiones del sistema (si tiene CUFE, si es válido, etc.).
+* Explicar la lógica del backend a desarrolladores, QA y auditores.
+* Documentar el flujo operativo completo del sistema.
+
+### ¿Cómo se utiliza este diagrama en FluxData?
+
+En FluxData, el diagrama de flujo se utiliza para:
+* Visualizar el proceso completo de validación de un XML desde que el usuario lo sube hasta que se guarda en la base de datos.
+* Explicar el funcionamiento interno del backend sin necesidad de leer código.
+* Documentar cómo se toman decisiones dentro del proceso (si el archivo es válido, si tiene CUFE, si es aceptado o rechazado).
+* Alinear al equipo de desarrollo y QA, mostrando claramente el camino que sigue un documento.
+* Detectar errores o cuellos de botella, porque el flujo deja ver dónde ocurren las validaciones y cálculos clave.
+
+<img width="606" height="1209" alt="drawio (3)" src="https://github.com/user-attachments/assets/770c8359-ed19-458a-8b8f-960c1dbd3a1d" />
+ 
 ***
 
 ## Diagrama de Funcional
+
+### ¿Qué tipo de diagrama es?
+Es un Diagrama de Arquitectura Funcional
+
+(mezcla de componentes + flujo de datos).
+
+### ¿Para qué sirve en FluxData?
+Sirve para mostrar:
+* Cómo funciona FluxData internamente como VALIDADOR.
+* Qué componentes intervienen (Front-end, API, Motor de validación, BD).
+* Cómo fluye una factura desde que el emisor la carga hasta que recibe el resultado.
+* Qué módulos aplican reglas DIAN (sin enviarlas).
+* Cómo se organiza la aplicación para auditoría, documentación o certificación.
+
+### ¿Cómo se implementa en FluxData?
+En FluxData lo utilizas así:
+1. Documentar el funcionamiento general del sistema sin necesidad de entrar en arquitectura o código.
+1. Explicar de forma visual el recorrido del XML desde que el usuario lo sube hasta que se valida y almacena.
+1. Mostrar qué módulos participan: Frontend (React), Backend (Node + Express) y la Base de Datos.
+1. Aclarar el orden del proceso, ideal para desarrolladores que van a mantener o actualizar el sistema.
+1. Acompañar la sección de Arquitectura, mostrando la lógica funcional del sistema.
+
+<img width="681" height="786" alt="drawio (4)" src="https://github.com/user-attachments/assets/232e6805-7a23-4a9f-8e15-80520f46e561" />
 
 ***
 
