@@ -14,28 +14,53 @@ Estas pruebas permiten evaluar la calidad del sistema en términos de:
 
 El documento define pruebas manuales, pruebas automatizables y escenarios de validación completos.
 
-***
+***2. Alcance de las Pruebas
 
-## <html>
-<body>
-<!--StartFragment--><h2 data-start="189" data-end="217">2. Alcance de las Pruebas</h2>
-<p data-start="219" data-end="477">El alcance de las pruebas se definió según los componentes principales del sistema. Algunas áreas fueron evaluadas mediante pruebas unitarias y funcionales, mientras que otras se revisaron según el comportamiento general observado durante el uso del sistema.</p>
-<hr data-start="479" data-end="482">
-<h3 data-start="484" data-end="508"><strong data-start="488" data-end="508">Frontend (React)</strong></h3>
-<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex w-fit flex-col-reverse">
-Funcionalidad | Descripción
--- | --
-Login y autenticación | Pruebas de acceso, manejo de credenciales y validaciones básicas.
-Validaciones de formularios | Verificación de campos requeridos y mensajes de error.
-Carga de XML | Comportamiento del flujo de subida y validación preliminar del archivo.
-Visualización de resultados | Revisión de las respuestas enviadas por el backend.
-Navegación interna | Flujo correcto entre pantallas principales.
+El alcance de las pruebas se definió según los componentes principales del sistema. Algunas áreas fueron evaluadas mediante pruebas unitarias y funcionales, mientras que otras se revisaron según el comportamiento general observado durante la ejecución del sistema.
 
-</div></div>
-<p data-start="2021" data-end="2081">No se realizaron pruebas aisladas del modelo ni del esquema.</p><!--EndFragment-->
-</body>
-</html>
-***
+Frontend (React)
+
+Se evaluaron las funcionalidades principales:
+
+Login y autenticación
+
+Validaciones de formularios
+
+Carga de archivos XML
+
+Visualización de resultados procesados
+
+Navegación entre pantallas
+
+Backend (Node.js + Express)
+
+Se revisó la lógica principal del servidor:
+
+Validación de sesión
+
+Manejo de archivos enviados por el usuario
+
+Respuestas de los endpoints principales
+
+Validaciones iniciales del XML
+
+Comportamiento ante errores
+
+Nota:
+Las interacciones con la base de datos se evaluaron indirectamente a través de las respuestas de la API.
+No se realizaron pruebas unitarias directas sobre Prisma.
+
+Base de Datos (Prisma)
+
+Las verificaciones se obtuvieron mediante el funcionamiento del backend:
+
+Registro de documentos
+
+Registro de productos asociados
+
+Asociación con el usuario que realiza la carga
+
+No se realizaron pruebas aisladas del modelo ni del esquema.
 
 ## 3. Tipos de Pruebas
 
