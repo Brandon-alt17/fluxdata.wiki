@@ -16,71 +16,26 @@ El documento define pruebas manuales, pruebas automatizables y escenarios de val
 
 ***
 
-## 2. Alcance de las Pruebas
+## <html>
+<body>
+<!--StartFragment--><h2 data-start="98" data-end="126">2. Alcance de las Pruebas</h2>
+<p data-start="128" data-end="392">El alcance de las pruebas se definió según los componentes principales del sistema. Algunas áreas fueron evaluadas mediante pruebas unitarias y funcionales, mientras que otras se revisaron según el comportamiento general observado durante la ejecución del sistema.</p>
+<hr data-start="394" data-end="397">
+<h3 data-start="399" data-end="425"><strong data-start="403" data-end="423">Frontend (React)</strong></h3>
+<p data-start="426" data-end="475"><strong data-start="426" data-end="475">Se evaluaron las funcionalidades principales:</strong></p>
+<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex w-fit flex-col-reverse">
+Funcionalidad | Descripción
+-- | --
+Login y autenticación | Pruebas de acceso y manejo de credenciales.
+Validaciones de formularios | Campos requeridos y mensajes de error.
+Carga de XML | Verificación de la subida y validación del archivo.
+Visualización de resultados | Comportamiento del procesamiento y respuestas.
+Navegación interna | Flujo entre pantallas.
 
-El alcance de las pruebas se definió según los componentes principales del sistema. Algunas áreas fueron evaluadas mediante pruebas unitarias y funcionales, mientras que otras se revisaron según el comportamiento general observado durante la ejecución del sistema.
-
-Frontend (React)
-
-Se evaluaron las funcionalidades principales accesibles para el usuario final:
-
-Login y autenticación
-
-Validaciones de formularios
-
-Carga de archivos XML
-
-Visualización de resultados procesados
-
-Navegación entre pantallas
-
-Historial de documentos
-
-Backend (Node.js + Express)
-
-Se revisó la lógica principal del servidor y su comportamiento ante diferentes entradas:
-
-Validación de sesión
-
-Manejo de archivos enviados por el usuario
-
-Respuestas de los endpoints principales
-
-Validaciones iniciales del XML
-
-Comportamiento ante errores
-
-Nota: Las interacciones con la base de datos se evaluaron indirectamente a través de las respuestas de la API. No se realizaron pruebas unitarias específicas sobre Prisma.
-
-Base de Datos (Prisma)
-
-Las verificaciones se obtuvieron a través del funcionamiento del backend:
-
-Registro de documentos
-
-Registro de productos asociados
-
-Asociación con el usuario que realiza la carga
-
-No se realizaron pruebas aisladas del modelo ni del esquema.
-
-Validación XML UBL 2.1
-
-Los escenarios evaluados incluyeron:
-
-Validación de estructura XML
-
-Facturas
-
-Notas crédito
-
-Notas débito
-
-AttachedDocument
-
-XML incompletos o corruptos
-
-Casos especiales (sin CUFE, sin totales o con Base64 interno)
+</div></div>
+<p data-start="1946" data-end="2005">No se realizaron pruebas aisladas del modelo o del esquema.</p><!--EndFragment-->
+</body>
+</html>
 ***
 
 ## 3. Tipos de Pruebas
