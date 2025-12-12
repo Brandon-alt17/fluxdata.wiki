@@ -9,7 +9,7 @@ Este documento describe el alcance, valor del producto, público objetivo y los 
 
 # Alcance del Producto
 
-### Cumplimiento normativo garantizado:
+### Cumplimiento normativo:
 Valida que las facturas electrónicas y documentos enviados cumplan con los estándares técnicos exigidos por la DIAN (XML UBL 2.1, reglas de negocio, esquemas XSD y validaciones semánticas).
 
 ### Automatización del proceso de validación:
