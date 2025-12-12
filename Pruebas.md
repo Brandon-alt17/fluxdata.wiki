@@ -300,6 +300,84 @@ Para futuro:
 
 ***
 
+### 🛠️ Herramienta utilizada: Jest
+
+Jest es el framework seleccionado para realizar pruebas unitarias y pruebas de componentes en React debido a:
+
+- Facilidad de configuración  
+- Sintaxis sencilla (`test`, `expect`)  
+- Compatibilidad con React Testing Library  
+- Soporte para mocks de funciones y peticiones HTTP  
+
+---
+
+### 📌 Casos de Prueba Definidos
+
+#### **1. Validación de NIT (Debe tener 10 dígitos numéricos)**
+
+```javascript
+test("muestra error si el NIT no tiene 10 dígitos", async () => {
+  await userEvent.type(screen.getByPlaceholderText("NIT"), "123");
+  await userEvent.click(screen.getByText("Registrarse"));
+
+  expect(
+    await screen.findByText("El NIT debe tener 10 dígitos numéricos")
+  ).toBeInTheDocument();
+});
+```
+
+---
+
+#### **2. Avance a Step 2 cuando el pre-registro es exitoso**
+
+```javascript
+test("pasa al Step 2 cuando el pre-registro es exitoso", async () => {
+  fetch.mockResolvedValueOnce({
+    ok: true,
+    json: async () => ({ msg: "OK" }),
+  });
+
+  await userEvent.click(screen.getByText("Registrarse"));
+
+  expect(
+    await screen.findByText("Verificación de correo")
+  ).toBeInTheDocument();
+});
+```
+
+---
+
+#### **3. Mostrar y ocultar contraseña**
+
+```javascript
+test("permite mostrar/ocultar la contraseña", async () => {
+  const inputPassword = screen.getByPlaceholderText("Contraseña");
+  const toggle = inputPassword.nextSibling;
+
+  await userEvent.click(toggle);
+
+  expect(inputPassword.type).toBe("text");
+});
+```
+
+---
+
+### 📄 Evidencia de ejecución (simulada)
+
+```text
+PASS  tests/RegisterForm.test.jsx
+✓ Validación de NIT
+✓ Campos obligatorios
+✓ Llamada exitosa al endpoint /pre-register
+✓ Cambio de Step 1 → Step 2
+✓ Mostrar/Ocultar contraseña
+
+Test Suites: 1 passed, 1 total
+Tests:       5 passed, 5 total
+```
+
+---
+
 ## 9. Conclusión
 
 El sistema FluxData requiere una batería de pruebas amplia debido a:
