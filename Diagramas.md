@@ -102,7 +102,59 @@ Ayuda a configurar ambientes
 ***
 
 ## Diagrama de Implementación 
-<img width="1200" height="700" alt="Diagrama de implementacion drawio (1)" src="https://github.com/user-attachments/assets/89ad907d-6e41-4312-a920-3369e6ab17f6" />
+### ¿Qué tipo de diagrama es?
+Este es un Diagrama de Implementación UML
+
+(Implementation Diagram o Deployment Diagram simplificado).
+
+Representa:
+* Servidores
+* Componentes ejecutados en cada servidor
+* Conexiones entre ellos
+* Bases de datos y almacenamiento
+
+Es ideal para mostrar cómo se ejecuta físicamente el sistema y dónde vive cada módulo.
+
+### ¿Para qué se usa el Diagrama de Implementación?
+
+El diagrama de implementación sirve para mostrar cómo está desplegado físicamente FluxData, indicando en qué servidores está cada componente y cómo se comunican entre sí.
+
+Se utiliza para:
+* Visualizar la estructura real del sistema (frontend, backend, BD, almacenamiento).
+* Entender cómo se ejecuta y cómo fluye la información.
+* Facilitar el despliegue, mantenimiento y soporte técnico.
+* Explicar la arquitectura a desarrolladores, QA y auditores.
+
+En resumen: muestra dónde vive cada parte del sistema y cómo está conectado todo.
+
+### ¿Para qué se usa en la aplicación?
+
+El diagrama sirve para:
+
+1. Explicar cómo está desplegado FluxData
+
+Muestra que hay un frontend separado, un backend monolítico y una base de datos.
+
+2. Mostrar los módulos internos del backend
+
+Validador XML, procesamiento interno, ORM, manejo de archivos, etc.
+
+3. Entender el flujo técnico
+
+Frontend → Backend → Validaciones → BD → Almacenamiento.
+
+4. Guiar:
+* Nuevos desarrolladores
+* Infraestructura/DevOps
+* Equipos que hagan auditorías o revisen seguridad
+* QA para pruebas sobre cada módulo
+
+5. Es obligatorio en documentación técnica
+
+para cualquier sistema que maneje documentos electrónicos o procesos DIAN.
+
+<img width="760" height="590" alt="drawio (2)" src="https://github.com/user-attachments/assets/26544d61-2845-44e6-9165-9891774643e1" />
+
 
 ***
 
