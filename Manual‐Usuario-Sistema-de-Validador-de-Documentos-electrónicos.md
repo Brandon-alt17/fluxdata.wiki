@@ -56,7 +56,7 @@ Para ingresar al sistema:
 
 
 2.En la barra de búsqueda escribe FluxData o ingresa directamente al siguiente enlace:
- https://fluxdata-ten.vercel.app/inicio
+ https://fluxdata-phi.vercel.app/inicio
 
 <img width="1355" height="631" alt="image" src="https://github.com/user-attachments/assets/ab1afe37-0b6f-4002-b567-c82e808ea704" />
 
@@ -157,6 +157,7 @@ Permite visualizar:
 * Actividad general del sistema.
 
 Ilustración: Dashboard administrativo
+<img width="1880" height="885" alt="Captura de pantalla 2025-12-12 163552" src="https://github.com/user-attachments/assets/f9031118-52cd-46f5-bf8c-deb563feb40f" />
 
 ## 5.2 Gestión de Empresas
 
@@ -167,6 +168,8 @@ Aquí puedes:
 * Revisar documentos procesados por cada empresa.
 
 Ilustración: Gestión de empresas
+<img width="1889" height="879" alt="Captura de pantalla 2025-12-12 163614" src="https://github.com/user-attachments/assets/3444bc6a-f914-42cc-be14-55eac0c057b8" />
+
 
 ## 5.3 Módulo de Registro
 
@@ -176,6 +179,8 @@ Se utiliza para:
 * Asignar credenciales iniciales.
 
 Ilustración: Formulario de registro de empresa
+<img width="1911" height="879" alt="Captura de pantalla 2025-12-12 163630" src="https://github.com/user-attachments/assets/b03bb87e-58df-4b20-83ed-b2ac382fa333" />
+
 
 # Acceso al Sistema
 
