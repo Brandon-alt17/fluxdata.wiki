@@ -1,4 +1,3 @@
-# Diagramas
 
 ## Diagrama de base de datos 
 ### ¿Qué tipo de diagrama es?
