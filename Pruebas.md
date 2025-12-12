@@ -18,11 +18,11 @@ El documento define pruebas manuales, pruebas automatizables y escenarios de val
 
 ## 2. Alcance de las Pruebas
 
-El alcance de las pruebas se definió según los componentes principales del sistema. Algunas áreas se evaluaron mediante pruebas unitarias y funcionales, mientras que otras se revisaron por medio del comportamiento general del sistema.
+El alcance de las pruebas se definió según los componentes principales del sistema. Algunas áreas fueron evaluadas mediante pruebas unitarias y funcionales, mientras que otras se revisaron según el comportamiento general observado durante la ejecución del sistema.
 
 Frontend (React)
 
-Se evaluaron las funcionalidades principales accesibles al usuario:
+Se evaluaron las funcionalidades principales accesibles para el usuario final:
 
 Login y autenticación
 
@@ -38,7 +38,7 @@ Historial de documentos
 
 Backend (Node.js + Express)
 
-Se verificó la lógica central del servidor:
+Se revisó la lógica principal del servidor y su comportamiento ante diferentes entradas:
 
 Validación de sesión
 
@@ -50,11 +50,11 @@ Validaciones iniciales del XML
 
 Comportamiento ante errores
 
-Nota: Las interacciones con la base de datos se evaluaron indirectamente a través de las respuestas de la API. No se realizaron pruebas unitarias directas sobre Prisma.
+Nota: Las interacciones con la base de datos se evaluaron indirectamente a través de las respuestas de la API. No se realizaron pruebas unitarias específicas sobre Prisma.
 
 Base de Datos (Prisma)
 
-Las verificaciones se realizaron mediante las operaciones del backend:
+Las verificaciones se obtuvieron a través del funcionamiento del backend:
 
 Registro de documentos
 
@@ -62,7 +62,7 @@ Registro de productos asociados
 
 Asociación con el usuario que realiza la carga
 
-No se ejecutaron pruebas aisladas del modelo ni del esquema.
+No se realizaron pruebas aisladas del modelo ni del esquema.
 
 Validación XML UBL 2.1
 
@@ -80,7 +80,7 @@ AttachedDocument
 
 XML incompletos o corruptos
 
-Casos especiales (por ejemplo: sin CUFE, sin totales o con Base64)
+Casos especiales (sin CUFE, sin totales o con Base64 interno)
 ***
 
 ## 3. Tipos de Pruebas
