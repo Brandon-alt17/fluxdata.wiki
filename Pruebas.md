@@ -325,6 +325,28 @@ Jest es el framework seleccionado para realizar pruebas unitarias y pruebas de c
 
 ---
 
+### 5.2 Pruebas XML – Validación del procesamiento y reglas DIAN
+
+| ID | Caso | Entrada | Resultado esperado |
+|----|-------|---------|--------------------|
+| XML-01 | XML válido con CUFE | XML con `<UUID>` presente | El sistema guarda el documento sin recalcular CUFE |
+| XML-02 | XML sin CUFE | XML sin nodo `<UUID>` | El sistema calcula el CUFE mediante la función `calcularCUFE()` |
+| XML-03 | XML sin totales | Falta `PayableAmount` o `LineExtensionAmount` | `validarDIAN()` clasifica el documento como **Rechazado** |
+| XML-04 | XML sin emisor | Falta `AccountingSupplierParty` | El documento es marcado como **Rechazado** |
+| XML-05 | XML sin cliente | Falta `AccountingCustomerParty` | El documento es marcado como **Rechazado** |
+| XML-06 | XML con Base64 interno | Nodo `EmbeddedDocumentBinaryObject` con Base64 | Se decodifica y procesa correctamente el XML interno |
+| XML-07 | XML con CDATA | `ExternalReference → Description` con CDATA | Se extrae y procesa el XML interno |
+| XML-08 | XML corrupto | Tags mal cerrados o estructura inválida | Respuesta **500**: “Error procesando el XML” |
+| XML-09 | XML grande | Archivo > 5MB | El sistema procesa sin caerse y registra el documento |
+| XML-10 | XML sin dirección cliente | Información incompleta | El sistema crea cliente con valores por defecto |
+| XML-11 | XML con múltiples namespaces | UBL 2.1 con `cbc:` `cac:` | Se normalizan las claves y se procesa sin errores |
+| XML-12 | XML con múltiples líneas | Varias `InvoiceLine` | Se registran todas en `Producto_Factura` |
+| XML-13 | XML con IVA interno | `TaxSubtotal → Percent` | `buscarIVA()` detecta y guarda el porcentaje de IVA |
+| XML-14 | Archivo no XML | PDF, TXT, PNG, etc. | **400**: “Solo se aceptan archivos XML” y se elimina el archivo |
+| XML-15 | XML con fecha futura | `IssueDate` > fecha actual | `validarDIAN()` genera advertencia: fecha futura |
+| XML-16 | AttachedDocument sin factura | Sin XML interno | **400**: “No se encontró la factura dentro del AttachedDocument” |
+
+
 ## 9. Conclusión
 
 El sistema FluxData requiere una batería de pruebas amplia debido a:
