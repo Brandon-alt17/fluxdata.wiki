@@ -14,7 +14,7 @@ Estas pruebas permiten evaluar la calidad del sistema en términos de:
 
 El documento define pruebas manuales, pruebas automatizables y escenarios de validación completos.
 
-***2. Alcance de las Pruebas
+## 2. Alcance de las Pruebas
 
 El alcance de las pruebas se definió según los componentes principales del sistema. Algunas áreas fueron evaluadas mediante pruebas unitarias y funcionales, mientras que otras se revisaron según el comportamiento general observado durante la ejecución del sistema.
 
