@@ -12,7 +12,7 @@ El MER se usa para:
 * Servir como guía para programadores y DBAs al construir las tablas.
 * Evitar errores en integridad, duplicidad, borrados incorrectos, etc.
 Es literal el “mapa” de tus datos.
-### ¿Cómo lo usamos dentro de tu aplicación FACTA?
+### ¿Cómo lo usamos dentro de tu aplicación Fluxdata?
 En tu sistema:
 * Empresa se usa para saber quién emite documentos.
 * Configuración Técnica se usa para firmar, enviar y validar con la DIAN.
@@ -40,7 +40,7 @@ Representa:
 * Los servidores donde corre el sistema
 * Los componentes que se ejecutan en cada nodo
 * La comunicación entre ellos
-* La infraestructura real en la que se despliega FACTA
+* La infraestructura real en la que se despliega Fluxdata
 
 ### ¿Para qué se usa un diagrama de despliegue?
 Te sirve para visualizar físicamente dónde corre cada parte del sistema:
@@ -61,12 +61,12 @@ Sirve para:
 * Pruebas y monitoreo
 * Planeación de escalabilidad
 
-### ¿Cómo lo usamos en FACTA / FluxData?
+### ¿Cómo lo usamos en FluxData?
 En tu sistema FACTA este diagrama explica:
 
 Cómo se despliega el validador electrónico
-* Frontend (Facta-Panel) en un servidor web (NGINX)
-* Backend (Facta-Core) en un servidor Node.js
+* Frontend (Fluxdata-Panel) en un servidor web (NGINX)
+* Backend (Fluxdata-Core) en un servidor Node.js
 * Base de datos SQL separada
 
 Cómo fluye un documento XML
