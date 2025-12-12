@@ -280,7 +280,7 @@ Un documento se considera válido si:
 * Los campos obligatorios existen
 * Hay al menos un producto válido
 * La fecha y moneda fueron extraídas
-* El CUFE fue recuperado o generado
+* El CUFE fue recuperado
 
 El procesamiento se considera completado si:
 
@@ -295,7 +295,6 @@ Para futuro:
 
 * Jest (pruebas unitarias backend)
 * Supertest (pruebas de endpoints)
-* Vitest (alternativa moderna)
 * Playwright o Cypress (frontend e2e)
 * Postman (colecciones de pruebas manuales automatizables)
 
