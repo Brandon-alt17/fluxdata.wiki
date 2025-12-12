@@ -152,7 +152,34 @@ En FluxData lo utilizas así:
 ***
 
 ## Diagrama de Clases
-<img width="664" height="1043" alt="diagrama de clases" src="https://github.com/user-attachments/assets/1589766b-e0a9-49ad-8ec3-85032b52ea85" />
+
+### ¿Qué tipo de diagrama es?
+
+Es un Diagrama de Clases UML.
+
+### ¿Para qué sirve?
+
+Sirve para:
+* Mostrar cómo se estructura la información de FluxData.
+* Ver cómo se relacionan las entidades del sistema.
+* Ayudar a los desarrolladores a entender qué tablas, objetos y campos existen.
+* Ser base para:
+  * Backend
+  * Base de datos
+  * APIs
+  * Documentación técnica
+  * Estimaciones de desarrollo
+
+### ¿Cómo lo usamos dentro de FluxData?
+En FluxData este diagrama se usa para:
+* Planear módulos (recepción, firma, validación, gestión de empresas).
+* Definir entidades del backend (models en PHP/Node/Python).
+* Crear las tablas de la base de datos.
+* Comunicar cómo interactúan Empresa → Documento → Evento → PDF → Trazabilidad.
+* Ayudar al equipo a mantener coherencia y trazabilidad DIAN como validador tecnológico.
+
+<img width="820" height="502" alt="drawio (5)" src="https://github.com/user-attachments/assets/6907e115-3316-41a1-8002-b5519edd728f" />
+
 
 ***
 
