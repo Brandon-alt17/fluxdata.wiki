@@ -18,22 +18,21 @@ El documento define pruebas manuales, pruebas automatizables y escenarios de val
 
 ## <html>
 <body>
-<!--StartFragment--><h2 data-start="98" data-end="126">2. Alcance de las Pruebas</h2>
-<p data-start="128" data-end="392">El alcance de las pruebas se definió según los componentes principales del sistema. Algunas áreas fueron evaluadas mediante pruebas unitarias y funcionales, mientras que otras se revisaron según el comportamiento general observado durante la ejecución del sistema.</p>
-<hr data-start="394" data-end="397">
-<h3 data-start="399" data-end="425"><strong data-start="403" data-end="423">Frontend (React)</strong></h3>
-<p data-start="426" data-end="475"><strong data-start="426" data-end="475">Se evaluaron las funcionalidades principales:</strong></p>
+<!--StartFragment--><h2 data-start="189" data-end="217">2. Alcance de las Pruebas</h2>
+<p data-start="219" data-end="477">El alcance de las pruebas se definió según los componentes principales del sistema. Algunas áreas fueron evaluadas mediante pruebas unitarias y funcionales, mientras que otras se revisaron según el comportamiento general observado durante el uso del sistema.</p>
+<hr data-start="479" data-end="482">
+<h3 data-start="484" data-end="508"><strong data-start="488" data-end="508">Frontend (React)</strong></h3>
 <div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex w-fit flex-col-reverse">
 Funcionalidad | Descripción
 -- | --
-Login y autenticación | Pruebas de acceso y manejo de credenciales.
-Validaciones de formularios | Campos requeridos y mensajes de error.
-Carga de XML | Verificación de la subida y validación del archivo.
-Visualización de resultados | Comportamiento del procesamiento y respuestas.
-Navegación interna | Flujo entre pantallas.
+Login y autenticación | Pruebas de acceso, manejo de credenciales y validaciones básicas.
+Validaciones de formularios | Verificación de campos requeridos y mensajes de error.
+Carga de XML | Comportamiento del flujo de subida y validación preliminar del archivo.
+Visualización de resultados | Revisión de las respuestas enviadas por el backend.
+Navegación interna | Flujo correcto entre pantallas principales.
 
 </div></div>
-<p data-start="1946" data-end="2005">No se realizaron pruebas aisladas del modelo o del esquema.</p><!--EndFragment-->
+<p data-start="2021" data-end="2081">No se realizaron pruebas aisladas del modelo ni del esquema.</p><!--EndFragment-->
 </body>
 </html>
 ***
