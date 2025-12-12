@@ -1,7 +1,7 @@
 # Introducción
 
 En Colombia, la facturación electrónica es obligatoria para la mayoría de empresas, con el objetivo de modernizar los procesos tributarios, aumentar la transparencia y reducir la evasión fiscal. La DIAN establece lineamientos estrictos sobre el formato, validación y estructura de los documentos electrónicos.
-Implementar facturación electrónica implica contar con una solución tecnológica que garantice cumplimiento normativo y facilite la gestión de documentos. En este proyecto presentamos un sistema que actúa como validador, procesando documentos enviados por las empresas antes de ser remitidos a la DIAN, asegurando que cumplan las reglas técnicas y estructurales vigentes.
+Implementar facturación electrónica implica contar con una solución tecnológica que priorice el cumplimiento normativo y facilite la gestión de documentos. En este proyecto presentamos un sistema que actúa como validador, procesando documentos enviados por las empresas antes de ser remitidos a la DIAN, haciendo que cumplan las reglas técnicas y estructurales vigentes.
 Este documento describe el alcance, valor del producto, público objetivo y los actores involucrados en la operación de un validador de facturación electrónica.
 
 
@@ -36,14 +36,14 @@ El sistema no actúa como intermediario y no genera facturas; únicamente valida
 ***
 
 # Valor del Producto
-El sistema permite asegurar que los XML enviados por las empresas sean válidos antes de enviarlos a la DIAN, evitando rechazos, reprocesos y sanciones.
+El sistema permite que los XML enviados por las empresas sean válidos antes de enviarlos a la DIAN, evitando rechazos, reprocesos y sanciones.
  Aumenta la trazabilidad y reduce errores en la elaboración de facturas electrónicas, ofreciendo reportes y control sobre el estado de cada documento.
 
 ***
 
 # Público Objetivo
 ### Pequeñas y medianas empresas (PyMEs)
-Que generen facturas electrónicas y requieran asegurar que sus documentos cumplan la norma.
+Que generen facturas electrónicas y requieran que sus documentos cumplan la norma.
 
 ### Contadores y asesores fiscales
 Que necesitan verificar la validez técnica de las facturas de sus clientes.
@@ -86,7 +86,7 @@ El sistema realizará:
 # Objetivos del Negocio
 ### Objetivo principal
 
-Diseñar e implementar una aplicación web que simule un validador de facturas electrónicas, asegurando cumplimiento de estructura, reglas de negocio, firma digital y CUFE, previo al envío a la DIAN.
+Diseñar e implementar una aplicación web que simule un validador de facturas electrónicas, priorizando el cumplimiento de estructura, reglas de negocio, firma digital y CUFE, previo al envío a la DIAN.
 
 ### Objetivos específicos
 * Recibir documentos XML mediante API o carga manual.
