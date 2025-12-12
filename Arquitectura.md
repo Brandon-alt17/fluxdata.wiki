@@ -82,24 +82,9 @@ Este enfoque se seleccionó por:
 
 ***
 
-## 4. Diagrama Conceptual del Sistema
+## 4. Modelo de arquitectura 
+<img width="1379" height="830" alt="drawio (8)" src="https://github.com/user-attachments/assets/2c22336b-5a3d-41c7-b484-3042ff205a89" />
 
-Representación textual del sistema:
-
-      ┌────────────────┐           ┌─────────────────────────┐
-      │    FRONTEND    │  HTTP     │         BACKEND         │
-      │    (React)     │──────────▶│   Node.js + Express     │
-      └────────────────┘           │                         │
-                ▲                  │  - Rutas internas       │
-                │                  │  - Validación XML       │
-                │                  │  - Controladores        │
-                │                  └──────────┬──────────────┘
-                │                             │
-                │                             ▼
-                │                   ┌────────────────────┐
-                │                   │    BASE DE DATOS   │
-                └───────────────────│ (Prisma / SQL)     │
-                                    └────────────────────┘
 
 ***
 
